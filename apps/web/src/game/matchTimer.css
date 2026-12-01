@@ -192,14 +192,16 @@
     max-width: 18rem;
   }
 }
-/* The zone counters own the dock's bottom-right corner here, so the clock sits to their left. */
-@media (min-width: 600px) and (min-height: 520px) and (max-height: 759px) and (orientation: landscape),
-  (min-width: 600px) and (max-width: 1023px) and (min-height: 520px) and (orientation: landscape) {
+/* The zone counters own the dock's bottom-right corner here, so the clock sits to
+   their left. A wide hand fan reaches that far: the clock stays above its resting
+   cards (z-index 10 + index) and below a hovered or selected one (40 and 50). */
+@media (min-width: 600px) and (min-height: 520px) and (orientation: landscape) {
   .aegis-arena
     .game-board
     .game-player-dock:has(.game-arena-counters[data-side="you"])
     > .game-player-line[data-timed] {
     right: 15.5rem;
+    z-index: 39;
   }
 }
 @media (width <= 380px) {
