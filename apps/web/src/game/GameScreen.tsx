@@ -43,6 +43,7 @@ import { ResumeActiveMatchAction } from "@/game/screen/layout/ResumeActiveMatchA
 import { getGuestApprovalView } from "@/game/screen/model/getGuestApprovalView";
 import { isMatchIntroStarting } from "@/game/screen/model/isMatchIntroStarting";
 import { GUEST_APPROVAL_CHANNEL } from "@aegis/shared/protocol/GuestApprovalMessage";
+import { CONTINUE_VS_BOT_CHANNEL } from "@aegis/shared/protocol/continueVsBotChannel";
 import { sourceHostChoiceFor } from "./screen/model/sourceHostChoice";
 import { BoardStage, type BoardAnchors } from "./screen/layout/BoardStage";
 import { useMatchChat } from "./chat/useMatchChat";
@@ -1886,6 +1887,11 @@ function GameScreenSession({
                       : "preparing",
               friendMatchId: !spectating && !vsBot ? room?.roomId : undefined,
               chat: liveChat && { open: chatWindow.open, unread: chatWindow.unread, onToggle: chatWindow.toggle },
+              onContinueVsBot:
+                !spectating && viewerSeat !== undefined && state.continueVsBotSeat === viewerSeat
+                  ? () => room?.send(CONTINUE_VS_BOT_CHANNEL)
+                  : undefined,
+              practice: state.practiceContinuation,
               reason: gameOverReason,
               revealed,
               series: series && {
