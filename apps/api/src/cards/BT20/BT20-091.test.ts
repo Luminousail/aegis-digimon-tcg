@@ -1,10 +1,12 @@
-import { getCardDefinition, Phase } from "@aegis/shared";
+import { EffectTiming, getCardDefinition, Phase } from "@aegis/shared";
 import { describe, it, expect } from "vitest";
 import { advance } from "../../engine/testkit/advance.js";
 import { setupEngine, settle, drainMicrotasks } from "../../engine/testkit/harness.js";
 import { observe } from "../../engine/testkit/observe.js";
 import { compiled } from "./BT20-091.js";
 import "./index.js";
+import "../BT23/BT23-054.js";
+import "../EX4/EX4-074.js";
 
 const ROYAL_KNIGHT_CARD = "AD1-008";
 const NON_ROYAL_KNIGHT_CARD = "BT3-073";
@@ -254,6 +256,32 @@ describe("BT20-091 [Your Turn] when Royal Knight played/digivolves, suspend to d
     expect(s.state.players[0]!.hand).toHaveLength(handBefore - 1);
     expect(s.state.players[0]!.deck).toHaveLength(2);
     expect(s.state.memory).toBe(-1);
+  });
+  it("draws when the played [Royal Knight] is deleted at 0 DP before Cool Boy activates (CR 15-8-3-8)", async () => {
+    const s = setupEngine(
+      {
+        0: {
+          battleArea: [{ card: COOL_BOY, dp: 0, as: "coolBoy" }],
+          hand: [{ card: "BT23-054", as: "magnamon" }],
+          deck: [{ card: "BT1-010", as: "drawn" }, "BT1-010", "BT1-010"],
+        },
+        1: { battleArea: [{ card: "EX4-074", as: "ruinMode" }], deck: ["BT1-010", "BT1-010"] },
+      },
+      { autoAcceptOptional: true, autoSelectCards: true },
+    );
+    await s.ready();
+    s.state.turnSeat = 1;
+    await advance(s.engine).fireForPermanent(EffectTiming.WhenDigivolving, s.perm("ruinMode"));
+    await advance(s.engine).fireForPermanent(EffectTiming.WhenDigivolving, s.perm("ruinMode"));
+    s.state.turnSeat = 0;
+    s.state.memory = 10;
+    const magnamonId = s.inst("magnamon").instanceId;
+    expect(s.engine.applyIntent(0, { type: "playCard", instanceId: magnamonId })).toEqual({ ok: true });
+    await settle(() => s.state.players[0]!.trash.some((card) => card.instanceId === magnamonId));
+    await drainMicrotasks();
+    expect(s.perm("coolBoy").isSuspended).toBe(true);
+    expect(s.state.players[0]!.hand.map((card) => card.instanceId)).toEqual([s.inst("drawn").instanceId]);
+    expect(s.state.memory).toBe(10 - getCardDefinition("BT23-054")!.playCost! + 1);
   });
 });
 

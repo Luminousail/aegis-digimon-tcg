@@ -3,7 +3,7 @@
 import type { EffectContext } from "../../EffectContext.js";
 import { definitionMatches, matchNameOrTrait } from "./definition.js";
 import { permanentMatchesFilter, seatsForController } from "./permanent.js";
-import type { Filter } from "@aegis/shared";
+import type { Filter, Permanent } from "@aegis/shared";
 
 /**
  * Resolve the permanent whose entry/exit drove a SubTrigger event (the played card, the
@@ -90,10 +90,7 @@ export function matchingSubjectPermanentIds(subCtx: EffectContext, filter: Filte
   const allowedSeats = seatsForController(subCtx, effectiveFilter);
   return subjectIds.filter((subjectId) => {
     const subject =
-      subjectSnapshot?.permanentId === subjectId
-        ? subjectSnapshot
-        : (subCtx.game.permanentById(subjectId) ??
-          (t.playedSubject?.permanentId === subjectId ? t.playedSubject : undefined));
+      subjectSnapshot?.permanentId === subjectId ? subjectSnapshot : livePermanentOrPlayedSubject(subCtx, subjectId);
     if (subject === undefined) return false;
     if (filter.isSelfRef === true) {
       const self = subCtx.source.permanent();
@@ -161,7 +158,7 @@ export function triggerSubjectMatchesColor(ctx: EffectContext, filter: Filter | 
   if (wanted === undefined || wanted.length === 0) return false;
   const subjectId = ctx.trigger.subjectPermanentId;
   if (subjectId === undefined) return false;
-  const subject = ctx.game.permanentById(subjectId);
+  const subject = livePermanentOrPlayedSubject(ctx, subjectId);
   if (subject?.topCard === undefined) return false;
   const colors = ctx.game.definitionOf(subject.topCard).colors;
   return wanted.some((w) => colors.includes(w as never));
@@ -173,7 +170,12 @@ export function triggerSubjectMatchesFilter(ctx: EffectContext, filter: Filter |
     ctx.trigger.subjectPermanentIds ??
     (ctx.trigger.subjectPermanentId === undefined ? [] : [ctx.trigger.subjectPermanentId]);
   return subjectIds.some((subjectId) => {
-    const subject = ctx.game.permanentById(subjectId);
+    const subject = livePermanentOrPlayedSubject(ctx, subjectId);
     return subject !== undefined && permanentMatchesFilter(ctx, subject, filter, ctx.source);
   });
+}
+
+function livePermanentOrPlayedSubject(ctx: EffectContext, permanentId: string): Permanent | undefined {
+  const played = ctx.trigger.playedSubject;
+  return ctx.game.permanentById(permanentId) ?? (played?.permanentId === permanentId ? played : undefined);
 }
