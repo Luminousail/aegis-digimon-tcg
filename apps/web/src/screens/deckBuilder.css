@@ -219,7 +219,7 @@
   position: absolute;
   z-index: 2;
   top: 6px;
-  left: 6px;
+  right: 6px;
   display: grid;
   width: 24px;
   height: 24px;
@@ -245,10 +245,6 @@
   color: var(--ds-on-accent);
   border-color: var(--ds-accent);
   background: var(--ds-accent);
-}
-
-.deck-pool-card__info[data-shifted="true"] {
-  left: 48px;
 }
 
 .deck-pool-card__info::after,
