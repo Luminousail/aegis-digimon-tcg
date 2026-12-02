@@ -908,7 +908,14 @@ export function BoardStage({
             onSortHand={handDock.onSortHand}
             onMoveHandCard={handDock.onMoveHandCard}
             reorderDropBeforeInstanceId={handDock.reorderDropBeforeInstanceId}
-            timer={state.matchTimer ? <MatchTimer state={state} seat={viewerSeat} /> : undefined}
+            timer={
+              state.matchTimer ? (
+                <span className="match-clock-group">
+                  <MatchTimer state={state} seat={viewerSeat} />
+                  <MatchTimer state={state} seat={other} opponent docked />
+                </span>
+              ) : undefined
+            }
             playerName={spectating ? viewerName : viewer.displayName || t("game.you")}
             playerAvatarId={viewer.avatarId}
             playerAvatarUrl={viewer.avatarUrl}
