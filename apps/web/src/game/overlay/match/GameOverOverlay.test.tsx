@@ -29,6 +29,35 @@ function renderOverlay(cardsRevealed = false) {
   );
 }
 
+describe("continuing against a bot", () => {
+  it("offers the bot after the opponent left and says a practice result was not saved", () => {
+    const onContinueVsBot = vi.fn<() => void>();
+    const { rerender } = render(
+      <I18nProvider>
+        <GameOverOverlay
+          result="win"
+          reason="surrender"
+          stats={[]}
+          onMenu={() => {}}
+          onRematch={() => {}}
+          onContinueVsBot={onContinueVsBot}
+        />
+      </I18nProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Continue vs bot" }));
+    expect(onContinueVsBot).toHaveBeenCalledOnce();
+
+    rerender(
+      <I18nProvider>
+        <GameOverOverlay result="win" reason="surrender" stats={[]} onMenu={() => {}} onRematch={() => {}} practice />
+      </I18nProvider>,
+    );
+    expect(screen.queryByRole("button", { name: "Continue vs bot" })).toBeNull();
+    expect(screen.getByText("Practice against a bot. This result was not saved.")).toBeTruthy();
+  });
+});
+
 describe("chatting from the result", () => {
   it("toggles the match chat and shows how many messages are unread", () => {
     const onToggle = vi.fn<() => void>();

@@ -192,14 +192,36 @@
     max-width: 18rem;
   }
 }
-/* The zone counters own the dock's bottom-right corner here, so the clock sits to their left. */
-@media (min-width: 600px) and (min-height: 520px) and (max-height: 759px) and (orientation: landscape),
-  (min-width: 600px) and (max-width: 1023px) and (min-height: 520px) and (orientation: landscape) {
+@media (min-width: 600px) and (min-height: 520px) and (orientation: landscape) {
   .aegis-arena
     .game-board
     .game-player-dock:has(.game-arena-counters[data-side="you"])
     > .game-player-line[data-timed] {
     right: 15.5rem;
+  }
+  .aegis-arena .game-board .game-player-dock:has(.game-arena-counters[data-side="you"]) .game-hand-dock {
+    padding-right: 28rem !important;
+  }
+}
+@supports (anchor-name: --a) {
+  @media (min-width: 1240px) and (min-height: 760px) and (orientation: landscape) {
+    .aegis-arena .game-board:has(.game-arena-counters[data-side="you"]) .game-security-shield--you {
+      anchor-name: --your-security;
+    }
+    .aegis-arena
+      .game-board
+      .game-player-dock:has(.game-arena-counters[data-side="you"])
+      > .game-player-line[data-timed] {
+      position: fixed;
+      position-anchor: --your-security;
+      top: auto;
+      right: auto;
+      bottom: calc(anchor(top) + 0.75rem);
+      left: anchor(left);
+    }
+    .aegis-arena .game-board .game-player-dock:has(.game-arena-counters[data-side="you"]) .game-hand-dock {
+      padding-right: 18rem !important;
+    }
   }
 }
 @media (width <= 380px) {

@@ -11,7 +11,7 @@ body:has([data-prompt-surface]:not([hidden] *)) .narration-slot {
 body:has([data-prompt-surface]:not([hidden] *)) .narration-slot[data-slot="narration-text"] {
   z-index: calc(var(--ds-z-dialog) + 1);
 }
-body:has([data-prompt-surface]:not([hidden] *), .mulligan-sheet) .game-battle-scroll-arrow {
+body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-battle-scroll-arrow {
   visibility: hidden;
   pointer-events: none;
 }

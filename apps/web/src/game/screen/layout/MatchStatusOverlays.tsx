@@ -75,6 +75,8 @@ export function MatchStatusOverlays({
         rematch?: RematchProps;
         friendMatchId?: string;
         chat?: PostGameChat;
+        onContinueVsBot?: () => void;
+        practice?: boolean;
       })
     | undefined;
   onCloseHistory: () => void;
@@ -139,6 +141,8 @@ export function MatchStatusOverlays({
           rematch={gameOver.rematch}
           friendMatchId={gameOver.friendMatchId}
           chat={gameOver.chat}
+          onContinueVsBot={gameOver.onContinueVsBot}
+          practice={gameOver.practice}
         />
       ) : null}
     </>
