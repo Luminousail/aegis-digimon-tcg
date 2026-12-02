@@ -5899,7 +5899,7 @@ it("highlights the opponent's Plutomon when its All Turns hand-trash effect acti
 });
 
 describe("Taiki hand-play reveal on a single narration slot", () => {
-  it("holds all four cards centre-stage beside their On Play clause, with no side panel", async () => {
+  it("holds all four cards centre-stage and keeps them readable in a side panel", async () => {
     const feed = batchFeed();
     const state = {
       players: [
@@ -5959,13 +5959,13 @@ describe("Taiki hand-play reveal on a single narration slot", () => {
     rerender(feed([play, effect, ...reveals]));
     await advance(SHOWCASE_TOTAL_MS + TIMINGS.cardBurst + TIMINGS.effectSourceHold + TIMINGS.narrationCardsLag);
     expect(result.current.revealShowcase?.cards.map((card) => card.cardId)).toEqual(cardIds);
-    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(false);
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(true);
     expect(result.current.notices.at(-1)?.body).toMatchObject({
       variant: "effect",
       cardId: "BT10-087",
     });
     await advance(1000);
-    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(false);
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(true);
   });
 });
 
