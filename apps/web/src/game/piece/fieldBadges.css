@@ -283,3 +283,28 @@
   white-space: nowrap;
   pointer-events: none;
 }
+
+.game-permanent[data-new-option] > .game-card-enter {
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 2px #ffcf4a,
+    0 0 16px 3px rgb(255 207 74 / 0.75);
+}
+.game-permanent__new-option {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  z-index: 6;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid #8a5a00;
+  border-radius: 999px;
+  color: #3a2400;
+  background: linear-gradient(#ffe27a, #ffbf2e);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  font: 800 0.75rem / 1.2 var(--ds-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}

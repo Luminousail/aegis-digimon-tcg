@@ -215,9 +215,7 @@ function PermanentViewBody({
     label,
     description: t("manual.features.statusHint"),
   }));
-  if (def?.kinds.includes(CardKind.Option) && perm.enterFieldTurnCount === turnCount) {
-    annotations.unshift({ label: t("field.newOption"), description: t("field.newOptionHint") });
-  }
+  const newOption = Boolean(def?.kinds.includes(CardKind.Option)) && perm.enterFieldTurnCount === turnCount;
   const activate = onKeyboardActivate ?? onClick;
   const interactive = !!activate || !!onPointerDown;
   return (
@@ -295,6 +293,7 @@ function PermanentViewBody({
       data-tap-target={candidate || highlight || !!onPointerDown || undefined}
       data-combat-impact={(shake && claw) || undefined}
       data-permanent-id={perm.permanentId}
+      data-new-option={newOption || undefined}
       data-inspectable={!!onInspect || undefined}
       data-inspect-shown={(!!onInspect && showInspect) || undefined}
       style={{
@@ -419,6 +418,11 @@ function PermanentViewBody({
       </div>
       {topId && zoomPoint ? (
         <CardZoomPreview cardId={topId} artId={perm.topCard.artId} x={zoomPoint.x} y={zoomPoint.y} fallbackIndex={0} />
+      ) : null}
+      {newOption ? (
+        <span className="game-permanent__new-option" title={t("field.newOptionHint")}>
+          {t("field.newOption")}
+        </span>
       ) : null}
       <CardAceBadge cardId={topId} />
       {sources ? <PermanentSourceBadge sources={sources} /> : null}

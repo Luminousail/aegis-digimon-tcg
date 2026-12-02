@@ -634,13 +634,13 @@ it("marks an Option that entered the battle area this turn as new", () => {
       <PermanentView perm={option} turnCount={10} />
     </I18nProvider>,
   );
-  expect(container.querySelector(".game-keyword-badges")?.textContent).toBe("New");
+  expect(container.querySelector(".game-permanent__new-option")?.textContent).toBe("New");
   rerender(
     <I18nProvider>
       <PermanentView perm={option} turnCount={11} />
     </I18nProvider>,
   );
-  expect(container.querySelector(".game-keyword-badges")).toBeNull();
+  expect(container.querySelector(".game-permanent__new-option")).toBeNull();
 });
 
 it("shows all manually selected visual statuses together on the field", () => {
