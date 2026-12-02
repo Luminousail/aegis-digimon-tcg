@@ -3,7 +3,7 @@ import { mediaRules, readRelative } from "./stylesheetSource";
 
 const phoneRules = mediaRules(
   readRelative("fieldLayout.css"),
-  "(width < 600px) and (orientation: portrait), (min-width: 600px) and (max-width: 1023px) and (max-height: 1000px) and (orientation: portrait)",
+  "(width < 600px) and (orientation: portrait),\n  (min-width: 600px) and (max-width: 1023px) and (max-height: 1000px) and (orientation: portrait)",
 );
 
 describe("phone pile strip labels", () => {

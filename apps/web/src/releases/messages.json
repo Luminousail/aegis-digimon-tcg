@@ -1,4 +1,34 @@
 {
+  "releases.1.87.0-beta.fix.onPlayTriggers": {
+    "en": "BT16-049 and BT20-091 can recognize a played Digimon even if it is deleted at 0 DP before their effects activate.",
+    "pt-BR": "BT16-049 e BT20-091 reconhecem o Digimon jogado mesmo quando ele é deletado por ficar com 0 DP antes da ativação dos efeitos.",
+    "es": "BT16-049 y BT20-091 reconocen al Digimon jugado aunque se elimine por tener 0 DP antes de que se activen sus efectos.",
+    "it": "BT16-049 e BT20-091 riconoscono il Digimon giocato anche se viene eliminato a 0 DP prima che si attivino i loro effetti."
+  },
+  "releases.1.87.0-beta.summary": {
+    "en": "Continue against a bot, with improvements to the board and deck builder.",
+    "pt-BR": "Continue contra um bot, com melhorias no tabuleiro e no construtor de decks.",
+    "es": "Continúa contra un bot, con mejoras en el tablero y el constructor de mazos.",
+    "it": "Continua contro un bot, con miglioramenti al campo e al deck builder."
+  },
+  "releases.1.87.0-beta.feature.continueVsBot": {
+    "en": "When your opponent leaves, you can continue the game against a bot.",
+    "pt-BR": "Quando seu oponente sai, você pode continuar a partida contra um bot.",
+    "es": "Cuando tu rival abandona, puedes continuar la partida contra un bot.",
+    "it": "Quando il tuo avversario lascia la partita, puoi continuare contro un bot."
+  },
+  "releases.1.87.0-beta.fix.board": {
+    "en": "The player clock stays visible with zone counters enabled. Portrait lane preferences and field scrolling during side prompts work correctly.",
+    "pt-BR": "O relógio do jogador fica visível com os contadores de zona ativados. As preferências de fileiras no modo retrato e a rolagem do campo durante avisos laterais funcionam corretamente.",
+    "es": "El reloj del jugador sigue visible con los contadores de zona activos. Se corrigen las preferencias de filas en vertical y el desplazamiento del campo durante las indicaciones laterales.",
+    "it": "Il timer del giocatore resta visibile con i contatori delle zone attivi. Corrette le preferenze delle corsie in verticale e lo scorrimento del campo durante le richieste laterali."
+  },
+  "releases.1.87.0-beta.fix.poolCard": {
+    "en": "Card information opens on the right in the deck builder card pool.",
+    "pt-BR": "As informações da carta abrem à direita no acervo do construtor de decks.",
+    "es": "La información de la carta se abre a la derecha en el catálogo del constructor de mazos.",
+    "it": "Le informazioni delle carte si aprono a destra nella raccolta del deck builder."
+  },
   "releases.1.86.0-beta.summary": {
     "en": "This update adds clock warnings, clearer opponent reveals, six new promo cards and many board and rules fixes.",
     "pt-BR": "Esta atualização adiciona avisos de relógio, revelações do oponente mais claras, seis novas cartas promocionais e várias correções de tabuleiro e regras.",
