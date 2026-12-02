@@ -1,4 +1,5 @@
 import { BoardStyle } from "@/game/arena3d/boardStyle/BoardStyle";
+import { useMediaQuery } from "@/design/useMediaQuery";
 import { Arena3dField } from "@/game/arena3d/field/Arena3dField";
 import { Arena3dLayer } from "@/game/arena3d/field/Arena3dLayer";
 import { Arena3dUnavailableNotice } from "@/game/arena3d/fallback/Arena3dUnavailableNotice";
@@ -202,6 +203,8 @@ export interface HandDockInputs {
   onHoverChange: (instanceId: string | undefined) => void;
 }
 
+const OPPONENT_CLOCK_IN_BAR_QUERY = "(max-width: 1023px), (max-height: 759px) and (orientation: landscape)";
+
 export function BoardStage({
   spectating = false,
   replayMode = false,
@@ -291,6 +294,7 @@ export function BoardStage({
   timeWarning: LowTimeWarning;
 }) {
   const { t } = useTranslation();
+  const opponentClockInBar = useMediaQuery(OPPONENT_CLOCK_IN_BAR_QUERY);
   const { scale } = arenaAppearancePreference.useAppearance();
   const scaleFactor = Object.values(ArenaUiScale).find((entry) => entry.value === scale)!.factor;
   const viewport = useArenaViewport({ factor: scaleFactor });
@@ -730,9 +734,9 @@ export function BoardStage({
               (state.series?.bestOf ?? 1) > 1 ? (
                 <span className="match-clock-group">
                   <SeriesBadge state={state} viewerSeat={viewerSeat} />
-                  {state.matchTimer ? <MatchTimer state={state} seat={other} opponent /> : null}
+                  {state.matchTimer && opponentClockInBar ? <MatchTimer state={state} seat={other} opponent /> : null}
                 </span>
-              ) : state.matchTimer ? (
+              ) : state.matchTimer && opponentClockInBar ? (
                 <MatchTimer state={state} seat={other} opponent />
               ) : undefined
             }
@@ -909,12 +913,14 @@ export function BoardStage({
             onMoveHandCard={handDock.onMoveHandCard}
             reorderDropBeforeInstanceId={handDock.reorderDropBeforeInstanceId}
             timer={
-              state.matchTimer ? (
+              !state.matchTimer ? undefined : opponentClockInBar ? (
+                <MatchTimer state={state} seat={viewerSeat} />
+              ) : (
                 <span className="match-clock-group">
                   <MatchTimer state={state} seat={viewerSeat} />
                   <MatchTimer state={state} seat={other} opponent docked />
                 </span>
-              ) : undefined
+              )
             }
             playerName={spectating ? viewerName : viewer.displayName || t("game.you")}
             playerAvatarId={viewer.avatarId}
