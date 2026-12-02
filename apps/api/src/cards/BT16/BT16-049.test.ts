@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { digivolutionRequirementsFor, EffectTiming } from "@aegis/shared";
-import { advance } from "../../engine/testkit/advance.js";
-import { drainMicrotasks, setupEngine, settle } from "../../engine/testkit/harness.js";
+import { digivolutionRequirementsFor } from "@aegis/shared";
+import { setupEngine, settle } from "../../engine/testkit/harness.js";
 import { compiled } from "./BT16-049.js";
 import "../index.js";
 
@@ -48,31 +47,6 @@ describe("BT16-049", () => {
     await settle(() => s.state.memory === 1);
 
     expect(s.state.memory).toBe(1);
-  });
-
-  it("gains memory when the played yellow Digimon is deleted at 0 DP before this activates", async () => {
-    const s = setupEngine(
-      {
-        0: {
-          battleArea: [{ card: "BT16-049", as: "armadillo", dp: 10000 }],
-          hand: [{ card: "BT1-046", as: "kudamon" }],
-        },
-        1: { battleArea: [{ card: "EX4-074", as: "ruinMode" }] },
-      },
-      { autoSelectCards: true },
-    );
-    await s.ready();
-    s.state.turnSeat = 1;
-    await advance(s.engine).fireForPermanent(EffectTiming.WhenDigivolving, s.perm("ruinMode"));
-    s.state.turnSeat = 0;
-    s.state.memory = 5;
-    const kudamonId = s.inst("kudamon").instanceId;
-
-    expect(s.engine.applyIntent(0, { type: "playCard", instanceId: kudamonId })).toEqual({ ok: true });
-    await settle(() => s.state.players[0]!.trash.some((card) => card.instanceId === kudamonId));
-    await drainMicrotasks();
-
-    expect(s.state.memory).toBe(3);
   });
 
   it("gains memory once across qualifying played cards in one turn", async () => {

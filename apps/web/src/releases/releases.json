@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.87.2-beta",
+    "releasedAt": "2026-12-02",
+    "summaryKey": "releases.1.87.2-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.87.2-beta.fix.onPlayConditions"
+      }
+    ]
+  },
+  {
     "version": "1.87.1-beta",
     "releasedAt": "2026-12-02",
     "summaryKey": "releases.1.87.1-beta.summary",
