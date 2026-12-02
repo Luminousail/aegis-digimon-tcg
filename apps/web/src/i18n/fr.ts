@@ -1633,6 +1633,10 @@ const interfaceMessages = {
   "overlay.continue": "Continuer",
   "overlay.effect": "Effet",
   "overlay.viewBoard": "Voir le plateau",
+  "overlay.continueVsBot": "Continuer contre un bot",
+  "overlay.continueVsBotHint":
+    "Votre victoire est enregistrée. Continuez sur ce plateau contre un bot pour vous entraîner.",
+  "overlay.practiceResult": "Entraînement contre un bot. Ce résultat n'a pas été enregistré.",
   "overlay.selectOnBoard": "Sélectionner sur le plateau",
   "overlay.chooseSourceHost": "Choisissez un Digimon",
   "overlay.chooseSourceHostPrompt": "Touchez le Digimon dont vous voulez utiliser les cartes de digivolution.",

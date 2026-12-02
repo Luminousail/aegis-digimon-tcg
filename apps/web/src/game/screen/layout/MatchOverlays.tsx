@@ -187,6 +187,8 @@ export function MatchOverlays({
         rematch?: RematchProps;
         friendMatchId?: string;
         chat?: PostGameChat;
+        onContinueVsBot?: () => void;
+        practice?: boolean;
       })
     | undefined;
   overlays: ReturnType<typeof useOverlayState>;
