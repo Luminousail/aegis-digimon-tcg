@@ -142,6 +142,20 @@ describe("continuing against a bot after the opponent leaves", () => {
     expect(room.state.continueVsBotSeat).toBe(0);
   });
 
+  it("resumes after surrender with room inactivity counters at the checkpoint", async () => {
+    const { room, clients, receive } = await start();
+    await playOneCard(room);
+    room.state.inactivitySeat = 0;
+    room.state.inactivityRemainingSeconds = 25;
+    expect(send(room, 1, { type: "surrender" })).toEqual({ ok: true });
+    await idle();
+    await leave(room, clients[1]!);
+    await receive(clients[0]!, CONTINUE_VS_BOT_CHANNEL);
+    expect(room.state.gameOver).toBe(false);
+    expect(room.state.practiceContinuation).toBe(true);
+    expect(bots(room)[1]).toBeDefined();
+  });
+
   it("ignores the request from the player who left", async () => {
     const { room, clients, receive } = await start();
     await playOneCard(room);

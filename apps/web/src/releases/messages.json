@@ -1,4 +1,16 @@
 {
+  "releases.1.87.1-beta.summary": {
+    "en": "Hotfix for continuing games against a bot.",
+    "pt-BR": "Correção para continuar partidas contra um bot.",
+    "es": "Corrección para continuar partidas contra un bot.",
+    "it": "Correzione per continuare le partite contro un bot."
+  },
+  "releases.1.87.1-beta.fix.continuation": {
+    "en": "Room timer counters no longer cause a valid game reconstruction to be refused when continuing against a bot or undoing an action.",
+    "pt-BR": "Os contadores de tempo da sala não impedem mais uma reconstrução válida ao continuar contra um bot ou desfazer uma ação.",
+    "es": "Los contadores de tiempo de la sala ya no impiden una reconstrucción válida al continuar contra un bot o deshacer una acción.",
+    "it": "I contatori di tempo della stanza non impediscono più una ricostruzione valida quando si continua contro un bot o si annulla un’azione."
+  },
   "releases.1.87.0-beta.fix.onPlayTriggers": {
     "en": "BT16-049 and BT20-091 can recognize a played Digimon even if it is deleted at 0 DP before their effects activate.",
     "pt-BR": "BT16-049 e BT20-091 reconhecem o Digimon jogado mesmo quando ele é deletado por ficar com 0 DP antes da ativação dos efeitos.",
