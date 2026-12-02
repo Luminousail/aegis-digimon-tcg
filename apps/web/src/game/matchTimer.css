@@ -203,6 +203,27 @@
     padding-right: 28rem !important;
   }
 }
+@supports (anchor-name: --a) {
+  @media (min-width: 1240px) and (min-height: 760px) and (orientation: landscape) {
+    .aegis-arena .game-board:has(.game-arena-counters[data-side="you"]) .game-security-shield--you {
+      anchor-name: --your-security;
+    }
+    .aegis-arena
+      .game-board
+      .game-player-dock:has(.game-arena-counters[data-side="you"])
+      > .game-player-line[data-timed] {
+      position: fixed;
+      position-anchor: --your-security;
+      top: auto;
+      right: auto;
+      bottom: calc(anchor(top) + 0.75rem);
+      left: anchor(left);
+    }
+    .aegis-arena .game-board .game-player-dock:has(.game-arena-counters[data-side="you"]) .game-hand-dock {
+      padding-right: 18rem !important;
+    }
+  }
+}
 @media (width <= 380px) {
   .game-player-line[data-timed] > .game-player-line__acting {
     gap: 0;
