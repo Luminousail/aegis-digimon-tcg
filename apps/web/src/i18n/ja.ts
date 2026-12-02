@@ -1951,6 +1951,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "相手が{source}で手札に加えた",
   "showcase.addedToHand": "手札へ",
   "showcase.notTaken": "選ばれず",
+  "field.newOption": "新規",
+  "field.newOptionHint": "このターンに使用。",
   "panel.discardedCards": "手札から捨てられたカード",
   "panel.cardsAddedToHand": "手札に加えたカード",
   "panel.selectedCards": "選択されたカード",

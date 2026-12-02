@@ -1879,6 +1879,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "对手用{source}加入手牌",
   "showcase.addedToHand": "加入手牌",
   "showcase.notTaken": "未选",
+  "field.newOption": "新",
+  "field.newOptionHint": "本回合使用。",
   "panel.discardedCards": "从手牌弃掉的卡牌",
   "panel.cardsAddedToHand": "加入手牌的卡牌",
   "panel.selectedCards": "已选择的卡牌",

@@ -1990,6 +1990,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "L'adversaire a ajouté à sa main avec {source}",
   "showcase.addedToHand": "En main",
   "showcase.notTaken": "Non prise",
+  "field.newOption": "Nouvelle",
+  "field.newOptionHint": "Utilisée ce tour-ci.",
   "panel.discardedCards": "Cartes défaussées de la main",
   "panel.cardsAddedToHand": "Cartes ajoutées à la main",
   "panel.selectedCards": "Cartes sélectionnées",

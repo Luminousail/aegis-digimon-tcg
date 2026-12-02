@@ -9,7 +9,7 @@ import { useCardTranslations } from "@/i18n/useCardTranslations";
 import { formatFieldReference } from "@/design/fieldReference/formatFieldReference";
 import { useBoardFieldReferenceVisible } from "@/design/fieldReference/useBoardFieldReferenceVisible";
 import { getTranslatedCardName } from "@/i18n/getTranslatedCardName";
-import { getCardDefinition, type Permanent } from "@aegis/shared";
+import { CardKind, getCardDefinition, type Permanent } from "@aegis/shared";
 import { CardMini } from "../../design/cards";
 import { Icons } from "../../design/icons";
 import { useTranslation } from "../../i18n";
@@ -79,8 +79,10 @@ function PermanentViewBody({
   showInspect = false,
   reserveRowInlineSpace = true,
   useSelectedSleeve = true,
+  turnCount,
 }: {
   perm: Permanent;
+  turnCount?: number;
   /** Identical permanents drawn as this one card, itself included. */
   copies?: number;
   fieldReferenceIds?: readonly string[];
@@ -213,6 +215,9 @@ function PermanentViewBody({
     label,
     description: t("manual.features.statusHint"),
   }));
+  if (def?.kinds.includes(CardKind.Option) && perm.enterFieldTurnCount === turnCount) {
+    annotations.unshift({ label: t("field.newOption"), description: t("field.newOptionHint") });
+  }
   const activate = onKeyboardActivate ?? onClick;
   const interactive = !!activate || !!onPointerDown;
   return (

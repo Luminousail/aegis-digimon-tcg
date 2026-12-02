@@ -1712,6 +1712,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "showcase.opponentTookWith": "O oponente adicionou à mão com {source}",
   "showcase.addedToHand": "Para a mão",
   "showcase.notTaken": "Não escolhida",
+  "field.newOption": "Nova",
+  "field.newOptionHint": "Usada neste turno.",
 
   "panel.discardedCards": "Cartas descartadas da mão",
   "panel.cardsAddedToHand": "Cartas adicionadas à mão",

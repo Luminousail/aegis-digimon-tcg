@@ -1936,6 +1936,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "상대가 {source}의 효과로 패에 추가",
   "showcase.addedToHand": "패로",
   "showcase.notTaken": "선택 안 됨",
+  "field.newOption": "신규",
+  "field.newOptionHint": "이번 턴에 사용.",
   "panel.discardedCards": "패에서 버린 카드",
   "panel.cardsAddedToHand": "패에 추가된 카드",
   "panel.selectedCards": "선택한 카드",

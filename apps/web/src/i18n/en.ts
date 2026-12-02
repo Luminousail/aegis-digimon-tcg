@@ -1705,6 +1705,8 @@ export const en = {
   "showcase.opponentTookWith": "Opponent added to hand with {source}",
   "showcase.addedToHand": "Added to hand",
   "showcase.notTaken": "Not taken",
+  "field.newOption": "New",
+  "field.newOptionHint": "Used this turn.",
 
   "panel.discardedCards": "Discarded cards from hand",
   "panel.cardsAddedToHand": "Cards added to hand",

@@ -1961,6 +1961,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "Lawan menambahkan ke tangan dengan {source}",
   "showcase.addedToHand": "Ke tangan",
   "showcase.notTaken": "Tidak diambil",
+  "field.newOption": "Baru",
+  "field.newOptionHint": "Dipakai giliran ini.",
   "panel.discardedCards": "Kartu yang dibuang dari tangan",
   "panel.cardsAddedToHand": "Kartu ditambahkan ke tangan",
   "panel.selectedCards": "Kartu yang Dipilih",

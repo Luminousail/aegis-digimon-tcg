@@ -623,6 +623,26 @@ it.each([
   expect(inspect).toHaveBeenCalledTimes(4);
 });
 
+it("marks an Option that entered the battle area this turn as new", () => {
+  const option = new Permanent();
+  option.permanentId = "placed-option";
+  option.controllerSeat = 1;
+  option.topCard = Object.assign(new CardInstance(), { instanceId: "placed-option-top", cardId: "LM-056" });
+  option.enterFieldTurnCount = 10;
+  const { container, rerender } = render(
+    <I18nProvider>
+      <PermanentView perm={option} turnCount={10} />
+    </I18nProvider>,
+  );
+  expect(container.querySelector(".game-keyword-badges")?.textContent).toBe("New");
+  rerender(
+    <I18nProvider>
+      <PermanentView perm={option} turnCount={11} />
+    </I18nProvider>,
+  );
+  expect(container.querySelector(".game-keyword-badges")).toBeNull();
+});
+
 it("shows all manually selected visual statuses together on the field", () => {
   const permanent = opponentWithDpDown();
   permanent.manualStatuses.push("sick", "taunt", "immune");

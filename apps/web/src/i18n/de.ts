@@ -2000,6 +2000,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "Der Gegner nahm mit {source} auf die Hand",
   "showcase.addedToHand": "Auf die Hand",
   "showcase.notTaken": "Nicht genommen",
+  "field.newOption": "Neu",
+  "field.newOptionHint": "In diesem Zug eingesetzt.",
   "panel.discardedCards": "Von der Hand abgelegte Karten",
   "panel.cardsAddedToHand": "Auf die Hand genommene Karten",
   "panel.selectedCards": "Ausgewählte Karten",

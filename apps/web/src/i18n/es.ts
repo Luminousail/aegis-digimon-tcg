@@ -1681,6 +1681,8 @@ export const es: Record<keyof typeof en, string> = {
   "showcase.opponentTookWith": "El oponente añadió a la mano con {source}",
   "showcase.addedToHand": "A la mano",
   "showcase.notTaken": "No elegida",
+  "field.newOption": "Nueva",
+  "field.newOptionHint": "Usada este turno.",
   "panel.discardedCards": "Cartas descartadas de la mano",
   "panel.cardsAddedToHand": "Cartas añadidas a la mano",
   "panel.selectedCards": "Cartas seleccionadas",
