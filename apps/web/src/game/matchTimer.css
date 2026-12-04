@@ -307,3 +307,29 @@
     display: none;
   }
 }
+/* Short tablets fit the panel between the security shield and the eggs, clear of the hand. */
+@media (min-width: 1024px) and (max-width: 1239px) and (min-height: 600px) and (max-height: 759px) and (orientation: landscape) {
+  .match-clock-panel {
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border-radius: 0.625rem;
+  }
+  .match-clock-panel > .match-timer {
+    gap: 0.125rem 0;
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.4375rem;
+  }
+  .match-clock-panel .match-timer__owner {
+    gap: 0.25rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.04em;
+  }
+  .match-clock-panel .match-timer__owner::before {
+    width: 0.375rem;
+    height: 0.375rem;
+  }
+  .match-clock-panel .match-timer__value {
+    font-size: calc(0.9375rem * var(--ds-text-scale, 1));
+  }
+}
