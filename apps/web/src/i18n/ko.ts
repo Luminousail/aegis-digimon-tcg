@@ -1313,7 +1313,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "상대 시큐리티",
   "game.digimon": "디지몬",
   "game.handLabel": "· 패 {count}",
-  "game.dragHint": "카드를 보드로 드래그해 등장 · 내 디지몬 위로 드래그해 진화 · 내 디지몬을 드래그해 어택",
   "game.turnAndMemory": "턴 {turn} · 메모리 {memory}",
   "game.actions": "행동",
   "game.moveToBattle": "배틀 에어리어로 이동",

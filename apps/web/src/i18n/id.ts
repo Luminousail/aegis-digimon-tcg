@@ -1326,8 +1326,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "Security lawan",
   "game.digimon": "Digimon",
   "game.handLabel": "· tangan {count}",
-  "game.dragHint":
-    "Seret kartu ke papan untuk memainkannya · ke Digimon Anda untuk digivolve · seret Digimon Anda untuk menyerang",
   "game.turnAndMemory": "Giliran {turn} · memory {memory}",
   "game.actions": "Aksi",
   "game.moveToBattle": "Pindah ke battle area",

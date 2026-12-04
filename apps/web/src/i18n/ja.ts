@@ -1324,7 +1324,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "相手のセキュリティ",
   "game.digimon": "デジモン",
   "game.handLabel": "· 手札 {count}",
-  "game.dragHint": "カードを盤面にドラッグして登場 · 自分のデジモンに重ねて進化 · 自分のデジモンをドラッグしてアタック",
   "game.turnAndMemory": "ターン {turn} · メモリー {memory}",
   "game.actions": "アクション",
   "game.moveToBattle": "バトルエリアへ移動",

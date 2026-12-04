@@ -1260,7 +1260,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "对手的安防",
   "game.digimon": "数码宝贝",
   "game.handLabel": "· 手牌 {count}",
-  "game.dragHint": "拖卡到场上即可登场 · 拖到自己的数码宝贝上进化 · 拖自己的数码宝贝发动攻击",
   "game.turnAndMemory": "回合 {turn} · 内存值 {memory}",
   "game.actions": "操作",
   "game.moveToBattle": "移到战斗区",

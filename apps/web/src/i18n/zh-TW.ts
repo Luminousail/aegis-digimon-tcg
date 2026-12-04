@@ -1266,7 +1266,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "對手安防區",
   "game.digimon": "數碼寶貝",
   "game.handLabel": "· 手牌 {count}",
-  "game.dragHint": "將卡片拖到場上登場 · 拖到你的數碼寶貝上進化 · 拖動你的數碼寶貝進行攻擊",
   "game.turnAndMemory": "第 {turn} 回合 · 記憶體 {memory}",
   "game.actions": "操作",
   "game.moveToBattle": "移至戰鬥區",

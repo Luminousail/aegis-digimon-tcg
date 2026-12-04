@@ -1233,8 +1233,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "Sicurezza avversaria",
   "game.digimon": "Digimon",
   "game.handLabel": "· mano {count}",
-  "game.dragHint":
-    "Trascina una carta sul campo per giocarla · su un tuo Digimon per digievolvere · trascina un tuo Digimon per attaccare",
   "game.turnAndMemory": "Turno {turn} · memoria {memory}",
   "game.actions": "Azioni",
   "game.moveToBattle": "Sposta in battaglia",

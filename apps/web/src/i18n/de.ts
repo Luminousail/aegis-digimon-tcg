@@ -1359,8 +1359,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "Security des Gegners",
   "game.digimon": "Digimon",
   "game.handLabel": "· Hand {count}",
-  "game.dragHint":
-    "Karte zum Ausspielen aufs Spielfeld ziehen · auf Ihr Digimon zum Digitieren · Ihr Digimon zum Angreifen ziehen",
   "game.turnAndMemory": "Zug {turn} · Memory {memory}",
   "game.actions": "Aktionen",
   "game.moveToBattle": "In den Kampfbereich",

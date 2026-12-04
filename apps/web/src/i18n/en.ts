@@ -1072,7 +1072,6 @@ export const en = {
   "game.opponentSecurity": "Opponent security",
   "game.digimon": "Digimon",
   "game.handLabel": "· hand {count}",
-  "game.dragHint": "Drag a card onto the board to play · onto your Digimon to digivolve · drag your Digimon to attack",
   "game.turnAndMemory": "Turn {turn} · memory {memory}",
   "game.actions": "Actions",
   "game.moveToBattle": "Move to battle",

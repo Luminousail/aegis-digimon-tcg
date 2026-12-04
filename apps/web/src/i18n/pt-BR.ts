@@ -1075,8 +1075,6 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.opponentSecurity": "Segurança do oponente",
   "game.digimon": "Digimon",
   "game.handLabel": "· mão {count}",
-  "game.dragHint":
-    "Arraste uma carta para a mesa para jogar · sobre seu Digimon para digievoluir · arraste seu Digimon para atacar",
   "game.turnAndMemory": "Turno {turn} · memória {memory}",
   "game.actions": "Ações",
   "game.moveToBattle": "Mover para a batalha",
