@@ -1,4 +1,40 @@
 {
+  "releases.1.88.0-beta.summary": {
+    "en": "Match screen refresh with both clocks visible, plus rules fixes.",
+    "pt-BR": "Tela de partida renovada com os dois relógios visíveis, além de correções de regras.",
+    "es": "Pantalla de partida renovada con ambos relojes visibles, además de correcciones de reglas.",
+    "it": "Schermata di partita rinnovata con entrambi gli orologi visibili, più correzioni di regole."
+  },
+  "releases.1.88.0-beta.feature.bothClocks": {
+    "en": "Both match clocks now show together in a compact panel, on laptops and tablets too.",
+    "pt-BR": "Os dois relógios da partida agora aparecem juntos em um painel compacto, também em notebooks e tablets.",
+    "es": "Ambos relojes de la partida ahora se muestran juntos en un panel compacto, también en portátiles y tablets.",
+    "it": "Entrambi gli orologi della partita ora appaiono insieme in un pannello compatto, anche su laptop e tablet."
+  },
+  "releases.1.88.0-beta.feature.newOptionMark": {
+    "en": "Options placed this turn get a \"new\" mark tinted by side.",
+    "pt-BR": "Opções colocadas neste turno recebem uma marca de \"nova\" com a cor de cada lado.",
+    "es": "Las Opciones colocadas este turno reciben una marca de \"nueva\" con el color de cada lado.",
+    "it": "Le Opzioni piazzate in questo turno ricevono un segno \"nuova\" colorato per lato."
+  },
+  "releases.1.88.0-beta.fix.layout": {
+    "en": "Short screens and tablets keep hand sort, trash, deck and player info in clearer places. The opponent hand count text and the drag hint are gone, and the revealed cards panel can be reopened.",
+    "pt-BR": "Telas baixas e tablets mantêm a ordenação da mão, lixeira, deck e dados do jogador em lugares mais claros. O texto de contagem da mão do oponente e a dica de arrastar foram removidos, e o painel de cartas reveladas pode ser reaberto.",
+    "es": "Las pantallas bajas y tablets mantienen el orden de la mano, la papelera, el mazo y los datos del jugador en lugares más claros. Se quitaron el texto del conteo de la mano rival y la pista de arrastre, y el panel de cartas reveladas se puede volver a abrir.",
+    "it": "Schermi bassi e tablet mostrano ordinamento della mano, cestino, mazzo e dati del giocatore in posizioni più chiare. Il testo del conteggio della mano avversaria e il suggerimento di trascinamento sono stati rimossi, e il pannello delle carte rivelate si può riaprire."
+  },
+  "releases.1.88.0-beta.fix.rules": {
+    "en": "Stacked granted effects stay distinct, modal Battle choices are asked apart from the Yes preset, and BT2-044 Tyrannomon shows its printed text.",
+    "pt-BR": "Efeitos concedidos empilhados continuam distintos, escolhas modais de Batalha são perguntadas separadamente da predefinição Sim, e BT2-044 Tyrannomon mostra seu texto impresso.",
+    "es": "Los efectos otorgados apilados siguen siendo distintos, las elecciones modales de Batalla se preguntan aparte del ajuste Sí, y BT2-044 Tyrannomon muestra su texto impreso.",
+    "it": "Gli effetti concessi impilati restano distinti, le scelte modali di Battaglia vengono chieste separatamente dall'impostazione Sì, e BT2-044 Tyrannomon mostra il suo testo stampato."
+  },
+  "releases.1.88.0-beta.fix.bt27Format": {
+    "en": "BT27 decks are listed in the format from the set's online release date.",
+    "pt-BR": "Decks de BT27 aparecem no formato a partir da data de lançamento online da coleção.",
+    "es": "Los mazos de BT27 aparecen en el formato desde la fecha de lanzamiento online de la colección.",
+    "it": "I mazzi BT27 compaiono nel formato dalla data di uscita online del set."
+  },
   "releases.1.87.2-beta.summary": {
     "en": "Rules correction for BT16-049 and BT20-091.",
     "pt-BR": "Correção de regra para BT16-049 e BT20-091.",
