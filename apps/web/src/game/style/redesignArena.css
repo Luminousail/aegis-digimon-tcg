@@ -1191,7 +1191,8 @@ button.game-player-line__name {
     background: color-mix(in srgb, var(--arena-side, var(--ds-accent)) 12%, transparent);
   }
 }
-@media (min-width: 1024px) and (min-height: 760px) {
+@media (min-width: 1024px) and (min-height: 760px),
+  (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .game-hand-tray {
     position: relative;
   }
