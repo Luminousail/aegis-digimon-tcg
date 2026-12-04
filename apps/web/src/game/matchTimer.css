@@ -41,7 +41,9 @@
   font-synthesis: none;
   letter-spacing: -0.03em;
 }
-.match-timer[data-active] .match-timer__budget:first-child:not([data-low]) .match-timer__value {
+.match-timer[data-active]
+  :is(.match-timer__budget:first-child, .match-timer__owner + .match-timer__budget):not([data-low])
+  .match-timer__value {
   color: #b7f5ff;
 }
 .match-timer__budget[data-low] :is(.match-timer__caption, .match-timer__value) {
@@ -149,8 +151,72 @@
 .game-decision-clocks > [data-side="player"] {
   border-left: 3px solid #8de6f2;
 }
-.game-board[data-timer-decision] .game-player-line .match-timer {
+.game-board[data-timer-decision] :is(.game-player-line .match-timer, .match-clock-panel) {
   visibility: hidden;
+}
+/* Both clocks share one panel on wide boards, each half tinted with its seat's color. */
+.match-clock-panel {
+  display: inline-flex;
+  width: max-content;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgb(185 198 215 / 22%);
+  border-radius: 0.75rem;
+  background: var(--ds-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 4px 12px rgb(0 0 0 / 28%);
+}
+.match-clock-panel > .match-timer {
+  --clock-side: #8de6f2;
+  display: grid;
+  grid-auto-flow: column dense;
+  align-content: center;
+  justify-content: start;
+  gap: 0.25rem 0;
+  min-width: 5.25rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+}
+.match-clock-panel > .match-timer[data-side="opponent"] {
+  --clock-side: #bda7ee;
+}
+.match-clock-panel > .match-timer[data-active] {
+  background: rgb(255 255 255 / 7%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--clock-side) 45%, transparent);
+}
+.match-clock-panel .match-timer__owner {
+  grid-row: 1;
+  grid-column: span 2;
+  gap: 0.3125rem;
+  padding: 0;
+  color: #b9c6d7;
+  font: 600 0.625rem / 1 var(--ds-font-body);
+  letter-spacing: 0.06em;
+  opacity: 1;
+}
+.match-clock-panel .match-timer__owner::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--clock-side);
+}
+.match-clock-panel .match-timer__budget {
+  grid-row: 2;
+  align-items: flex-start;
+}
+.match-clock-panel .match-timer__budget + .match-timer__budget {
+  margin-left: 0;
+}
+.match-clock-panel .match-timer:not([data-decision-budget]) [data-budget="match"] .match-timer__caption {
+  display: none;
+}
+.match-clock-panel .match-timer__value {
+  font-size: calc(1.25rem * var(--ds-text-scale, 1));
 }
 @media (max-width: 1023px), (max-height: 759px) {
   .match-timer {
@@ -211,7 +277,7 @@
     right: 15.5rem;
   }
   .aegis-arena .game-board .game-player-dock:has(.game-arena-counters[data-side="you"]) .game-hand-dock {
-    padding-right: 28rem !important;
+    padding-right: 30rem !important;
   }
 }
 @supports (anchor-name: --a) {
@@ -219,10 +285,7 @@
     .aegis-arena .game-board:has(.game-arena-counters[data-side="you"]) .game-security-shield--you {
       anchor-name: --your-security;
     }
-    .aegis-arena
-      .game-board
-      .game-player-dock:has(.game-arena-counters[data-side="you"])
-      > .game-player-line[data-timed] {
+    .aegis-arena .game-board .game-player-dock:has(.game-arena-counters[data-side="you"]) > .match-clock-panel {
       position: fixed;
       position-anchor: --your-security;
       top: auto;
@@ -231,7 +294,7 @@
       left: anchor(left);
     }
     .aegis-arena .game-board .game-player-dock:has(.game-arena-counters[data-side="you"]) .game-hand-dock {
-      padding-right: 18rem !important;
+      padding-right: 30rem !important;
     }
   }
 }

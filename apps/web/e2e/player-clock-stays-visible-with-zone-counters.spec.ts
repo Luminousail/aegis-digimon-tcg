@@ -25,7 +25,7 @@ test("keeps the player clock uncovered beside the zone counters", async ({ scena
           () =>
             clock.evaluate((element) => {
               const rect = element.getBoundingClientRect();
-              const plate = element.closest(".game-player-line")!;
+              const plate = element.closest(".game-player-line, .match-clock-panel")!;
               const points = [
                 [rect.left + 3, rect.top + 3],
                 [rect.right - 3, rect.top + 3],

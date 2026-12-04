@@ -54,11 +54,13 @@ export function MatchTimer({
       data-decision-budget={hasDecisionBudget || undefined}
       data-side={opponent ? "opponent" : "player"}
       data-docked={docked || undefined}
-      data-testid={docked ? "docked-opponent-match-timer" : opponent ? "opponent-match-timer" : "viewer-match-timer"}
+      data-testid={
+        docked && opponent ? "docked-opponent-match-timer" : opponent ? "opponent-match-timer" : "viewer-match-timer"
+      }
       role="timer"
       aria-label={`${label}: ${formatMatchTime(remaining)}. ${t(active ? "game.playing" : "game.timer.paused")}${decisionInfo ? `. ${decisionInfo}` : ""}${warning ? ` ${warning}` : ""}`}
     >
-      {opponent ? (
+      {opponent || docked ? (
         <span className="match-timer__owner" aria-hidden="true">
           {owner}
         </span>
