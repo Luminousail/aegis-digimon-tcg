@@ -1072,7 +1072,6 @@ export const en = {
   "game.opponentSecurity": "Opponent security",
   "game.digimon": "Digimon",
   "game.handLabel": "· hand {count}",
-  "game.dragHint": "Drag a card onto the board to play · onto your Digimon to digivolve · drag your Digimon to attack",
   "game.turnAndMemory": "Turn {turn} · memory {memory}",
   "game.actions": "Actions",
   "game.moveToBattle": "Move to battle",
@@ -1705,6 +1704,8 @@ export const en = {
   "showcase.opponentTookWith": "Opponent added to hand with {source}",
   "showcase.addedToHand": "Added to hand",
   "showcase.notTaken": "Not taken",
+  "field.newOption": "New",
+  "field.newOptionHint": "Used this turn.",
 
   "panel.discardedCards": "Discarded cards from hand",
   "panel.cardsAddedToHand": "Cards added to hand",

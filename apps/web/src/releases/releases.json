@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.88.0-beta",
+    "releasedAt": "2026-12-04",
+    "summaryKey": "releases.1.88.0-beta.summary",
+    "features": [
+      {
+        "textKey": "releases.1.88.0-beta.feature.bothClocks"
+      },
+      {
+        "textKey": "releases.1.88.0-beta.feature.newOptionMark"
+      }
+    ],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.0-beta.fix.layout"
+      },
+      {
+        "textKey": "releases.1.88.0-beta.fix.rules"
+      },
+      {
+        "textKey": "releases.1.88.0-beta.fix.bt27Format"
+      }
+    ]
+  },
+  {
     "version": "1.87.2-beta",
     "releasedAt": "2026-12-02",
     "summaryKey": "releases.1.87.2-beta.summary",

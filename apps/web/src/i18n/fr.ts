@@ -1349,8 +1349,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "Sécurité de l'adversaire",
   "game.digimon": "Digimon",
   "game.handLabel": "· main {count}",
-  "game.dragHint":
-    "Faites glisser une carte sur le plateau pour jouer · sur votre Digimon pour digivolver · faites glisser votre Digimon pour attaquer",
   "game.turnAndMemory": "Tour {turn} · mémoire {memory}",
   "game.actions": "Actions",
   "game.moveToBattle": "Déplacer vers la zone de combat",
@@ -1990,6 +1988,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "L'adversaire a ajouté à sa main avec {source}",
   "showcase.addedToHand": "En main",
   "showcase.notTaken": "Non prise",
+  "field.newOption": "Nouvelle",
+  "field.newOptionHint": "Utilisée ce tour-ci.",
   "panel.discardedCards": "Cartes défaussées de la main",
   "panel.cardsAddedToHand": "Cartes ajoutées à la main",
   "panel.selectedCards": "Cartes sélectionnées",

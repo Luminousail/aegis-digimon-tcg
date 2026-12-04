@@ -92,7 +92,7 @@ function markTaken(
  * row stays remembered until the rest of it goes back to the deck, usually after the
  * opponent orders it in a later batch.
  *
- * `coveredEventIndices` collects every event a row stands in for, including that later
+ * `coveredEventIndices` collects every event an outcome row stands in for, including that later
  * return, so the caller can leave those events out of the narration panels.
  */
 export function revealShowcasesFromEvents(
@@ -163,7 +163,6 @@ export function revealShowcasesFromEvents(
     if (reveal.key === last?.key) showcases[showcases.length - 1] = reveal;
     else showcases.push(reveal);
     recentReveals.set(event.seat, reveal);
-    coveredEventIndices.add(eventIndex);
   }
   return showcases;
 }

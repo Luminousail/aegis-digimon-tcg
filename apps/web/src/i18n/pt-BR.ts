@@ -1075,8 +1075,6 @@ export const ptBR: Record<keyof typeof en, string> = {
   "game.opponentSecurity": "Segurança do oponente",
   "game.digimon": "Digimon",
   "game.handLabel": "· mão {count}",
-  "game.dragHint":
-    "Arraste uma carta para a mesa para jogar · sobre seu Digimon para digievoluir · arraste seu Digimon para atacar",
   "game.turnAndMemory": "Turno {turn} · memória {memory}",
   "game.actions": "Ações",
   "game.moveToBattle": "Mover para a batalha",
@@ -1712,6 +1710,8 @@ export const ptBR: Record<keyof typeof en, string> = {
   "showcase.opponentTookWith": "O oponente adicionou à mão com {source}",
   "showcase.addedToHand": "Para a mão",
   "showcase.notTaken": "Não escolhida",
+  "field.newOption": "Nova",
+  "field.newOptionHint": "Usada neste turno.",
 
   "panel.discardedCards": "Cartas descartadas da mão",
   "panel.cardsAddedToHand": "Cartas adicionadas à mão",

@@ -1063,8 +1063,6 @@ export const es: Record<keyof typeof en, string> = {
   "game.opponentSecurity": "Seguridad del oponente",
   "game.digimon": "Digimon",
   "game.handLabel": "· mano {count}",
-  "game.dragHint":
-    "Arrastra una carta al tablero para jugarla · sobre tu Digimon para digievolucionar · arrastra tu Digimon para atacar",
   "game.turnAndMemory": "Turno {turn} · memoria {memory}",
   "game.actions": "Acciones",
   "game.moveToBattle": "Mover a la batalla",
@@ -1681,6 +1679,8 @@ export const es: Record<keyof typeof en, string> = {
   "showcase.opponentTookWith": "El oponente añadió a la mano con {source}",
   "showcase.addedToHand": "A la mano",
   "showcase.notTaken": "No elegida",
+  "field.newOption": "Nueva",
+  "field.newOptionHint": "Usada este turno.",
   "panel.discardedCards": "Cartas descartadas de la mano",
   "panel.cardsAddedToHand": "Cartas añadidas a la mano",
   "panel.selectedCards": "Cartas seleccionadas",
