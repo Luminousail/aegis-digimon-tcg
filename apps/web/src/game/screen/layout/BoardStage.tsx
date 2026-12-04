@@ -203,7 +203,7 @@ export interface HandDockInputs {
   onHoverChange: (instanceId: string | undefined) => void;
 }
 
-const OPPONENT_CLOCK_IN_BAR_QUERY = "(max-width: 1023px), (max-height: 759px) and (orientation: landscape)";
+const OPPONENT_CLOCK_IN_BAR_QUERY = "(max-width: 1023px), (max-height: 599px) and (orientation: landscape)";
 
 export function BoardStage({
   spectating = false,
