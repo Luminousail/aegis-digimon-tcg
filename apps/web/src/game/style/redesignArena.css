@@ -102,12 +102,6 @@
   border-color: color-mix(in srgb, var(--arena-opponent) 70%, var(--ds-ink)) !important;
 }
 
-.aegis-arena .game-opponent-hand > span {
-  color: var(--ds-on-ink) !important;
-  border-color: color-mix(in srgb, var(--arena-opponent) 60%, transparent) !important;
-  background: var(--arena-plate) !important;
-}
-
 /* ---- Piles and slots ---- */
 .aegis-arena .game-pile__layer {
   border-color: color-mix(in srgb, var(--arena-side, var(--ds-ink-accent)) 55%, var(--ds-ink)) !important;
