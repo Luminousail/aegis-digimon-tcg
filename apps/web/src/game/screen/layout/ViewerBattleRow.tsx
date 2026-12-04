@@ -107,6 +107,7 @@ export function ViewerBattleRow({
         heldDeletion={members.some((member) => chrome.heldDeletionIds?.has(member.permanentId))}
         keywordLabels={chrome.keywordLabels?.[p.permanentId]}
         compact={chrome.compact}
+        turnCount={chrome.turnCount}
         width={width}
         refCb={(el) => {
           for (const member of members) chrome.permanentRefs.current[member.permanentId] = el;

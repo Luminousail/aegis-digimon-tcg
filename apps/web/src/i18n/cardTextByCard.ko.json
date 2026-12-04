@@ -4056,7 +4056,7 @@
     "[YourTurn]ThisDigimongets+1000DP.": "【자신의 턴】 이 디지몬의 DP를 +1000 한다."
   },
   "BT2-044": {
-    "[WhenDigivolving]Reveal3cardsfromthetopofyourdeck.Add1level5orlowerDigimoncardand1greenTamercardamongthemtoyourhand.Placetheremainingcardsatthebottomofyourdeckinanyorder.": "【진화 시】 자신의 덱 위에서 3장 오픈한다. 그 중 Lv.5인 디지몬 카드와 그린인 테이머 카드 1장씩을 패에 추가한다. 남은 카드는 원하는 순서대로 덱 아래로 되돌린다."
+    "[WhenDigivolving]Reveal3cardsfromthetopofyourdeck.Add1level5Digimoncardand1greenTamercardamongthemtoyourhand.Placetheremainingcardsatthebottomofyourdeckinanyorder.": "【진화 시】 자신의 덱 위에서 3장 오픈한다. 그 중 Lv.5인 디지몬 카드와 그린인 테이머 카드 1장씩을 패에 추가한다. 남은 카드는 원하는 순서대로 덱 아래로 되돌린다."
   },
   "BT2-045": {
     "<Digisorption-2>(WhenoneofyourDigimondigivolvesintothiscardfromyourhand,youmaysuspend1ofyourDigimontoreducethememorycostofthedigivolutionby2.)": "《흡수진화 -2》 (자신의 디지몬이 패의 이 카드로 진화할 때, 자신의 디지몬 1마리를 레스트시키는 것으로, 지불하는 진화 코스트를 -2 한다)"

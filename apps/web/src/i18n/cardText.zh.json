@@ -1453,7 +1453,7 @@
   "[OnDeletion]Placethiscardontopofyoursecuritystackfacedown.": "【消灭时】将此卡牌正面朝下置于安防区最上方。",
   "[WhenDigivolving]SuspendallofyouryellowTamers.ForeachTameryoususpendthisway,activatethefollowingeffect:・1ofyouropponent'sDigimongets-4000DPfortheturn.[YourTurn]ThisDigimongets+1000DPforeachTameryouhaveinplay.": "【进化时】将我方场上所有的黄色驯兽师转换为休息状态，通过此效果转换为休息状态的黄色驯兽师每有1张，发动1次以下效果。\n·本回合中，对方1只数码宝贝的DP-4000。\n【我方的回合】我方的场上每存在1张驯兽师，此数码宝贝的DP+1000。",
   "[YourTurn]ThisDigimongets+1000DP.": "【我方的回合】此数码宝贝的DP+1000。",
-  "[WhenDigivolving]Reveal3cardsfromthetopofyourdeck.Add1level5orlowerDigimoncardand1greenTamercardamongthemtoyourhand.Placetheremainingcardsatthebottomofyourdeckinanyorder.": "【进化时】翻开我方卡组最上方的3张卡牌。将其中1张Lv.5的数码宝贝卡牌和1张绿色驯兽师卡牌加入手牌。剩余的卡牌可自选顺序放回到卡组最下方。\n※此卡不属于名称中包含“龙兽“的数码宝贝",
+  "[WhenDigivolving]Reveal3cardsfromthetopofyourdeck.Add1level5Digimoncardand1greenTamercardamongthemtoyourhand.Placetheremainingcardsatthebottomofyourdeckinanyorder.": "【进化时】翻开我方卡组最上方的3张卡牌。将其中1张Lv.5的数码宝贝卡牌和1张绿色驯兽师卡牌加入手牌。剩余的卡牌可自选顺序放回到卡组最下方。\n※此卡不属于名称中包含“龙兽“的数码宝贝",
   "<Digisorption-2>(WhenoneofyourDigimondigivolvesintothiscardfromyourhand,youmaysuspend1ofyourDigimontoreducethememorycostofthedigivolutionby2.)": "《吸收进化-2》（当我方数码宝贝将要进化成手牌中的此卡牌时，可将我方的1只数码宝贝转换为休息状态，并使需支付的进化费用-2）",
   "[YourTurn]WhenthisDigimondeletesoneofyouropponent'slevel6orhigherDigimoninbattle，unsuspendthisDigimon.": "【我方的回合】当此数码宝贝通过战斗仅有对方Lv.6或更高等级的数码宝贝被消灭时，将此数码宝贝转换为活跃状态。\n※此卡不属于名称中包含“龙兽“的数码宝贝",
   "<Digisorption-3>(WhenoneofyourDigimondigivolvesintothiscardfromyourhand,youmaysuspend1ofyourDigimontoreducethememorycostofthedigivolutionby3.)": "《吸收进化-3》（当我方数码宝贝将要进化成手牌中的此卡牌时，可将我方的1只数码宝贝转换为休息状态，并使需支付的进化费用-3）",

@@ -1326,8 +1326,6 @@ const interfaceMessages = {
   "game.opponentSecurity": "Security lawan",
   "game.digimon": "Digimon",
   "game.handLabel": "· tangan {count}",
-  "game.dragHint":
-    "Seret kartu ke papan untuk memainkannya · ke Digimon Anda untuk digivolve · seret Digimon Anda untuk menyerang",
   "game.turnAndMemory": "Giliran {turn} · memory {memory}",
   "game.actions": "Aksi",
   "game.moveToBattle": "Pindah ke battle area",
@@ -1961,6 +1959,8 @@ const interfaceMessages = {
   "showcase.opponentTookWith": "Lawan menambahkan ke tangan dengan {source}",
   "showcase.addedToHand": "Ke tangan",
   "showcase.notTaken": "Tidak diambil",
+  "field.newOption": "Baru",
+  "field.newOptionHint": "Dipakai giliran ini.",
   "panel.discardedCards": "Kartu yang dibuang dari tangan",
   "panel.cardsAddedToHand": "Kartu ditambahkan ke tangan",
   "panel.selectedCards": "Kartu yang Dipilih",

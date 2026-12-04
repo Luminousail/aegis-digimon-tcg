@@ -199,6 +199,11 @@ export function releaseDateForSet(setId: string): ReleaseDate | undefined {
   return PRODUCT_RELEASES[setId]?.date;
 }
 
+export function onlineDateForSet(setId: string): ReleaseDate | undefined {
+  const release = PRODUCT_RELEASES[setId];
+  return release?.onlineDate ?? release?.date;
+}
+
 /** The verified English release date for a card, if we have one. */
 export function releaseDateForCard(card: CardReference): ReleaseDate | undefined {
   if (card.set === "LM") {

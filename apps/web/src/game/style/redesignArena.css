@@ -102,12 +102,6 @@
   border-color: color-mix(in srgb, var(--arena-opponent) 70%, var(--ds-ink)) !important;
 }
 
-.aegis-arena .game-opponent-hand > span {
-  color: var(--ds-on-ink) !important;
-  border-color: color-mix(in srgb, var(--arena-opponent) 60%, transparent) !important;
-  background: var(--arena-plate) !important;
-}
-
 /* ---- Piles and slots ---- */
 .aegis-arena .game-pile__layer {
   border-color: color-mix(in srgb, var(--arena-side, var(--ds-ink-accent)) 55%, var(--ds-ink)) !important;
@@ -519,13 +513,9 @@ button.game-player-line__name {
   font-size: var(--ds-text-sm);
 }
 
-/* ---- Desktop arena: the memory row sits on the board's centre line ---- */
-@media (min-width: 1024px) and (min-height: 760px) {
-  /* The field ends above the 13rem dock and the band rides 2rem below its middle. */
-  .aegis-arena .game-board {
-    --arena-horizon: calc(50% - 4.5rem);
-  }
-
+/* ---- Wide boards, including short laptop screens: name plates and the clock panel ---- */
+@media (min-width: 1024px) and (min-height: 760px),
+  (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   /* The opponent's name follows their counters; the viewer's sits over theirs. */
   .aegis-arena .game-board .game-player-line {
     display: flex;
@@ -535,10 +525,150 @@ button.game-player-line__name {
     background: var(--arena-overlay-fill);
   }
 
+  /* Both name plates match the counter tiles beside them: same height, corners and gap. */
+  .aegis-arena .game-board :is(.game-opponent-bar, .game-player-dock) > .game-player-line {
+    align-items: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    width: max-content;
+    height: 2.75rem;
+    padding: 0 0.75rem 0 0.375rem;
+    border-color: color-mix(in srgb, var(--arena-side, var(--ds-ink-accent)) 45%, transparent);
+    border-radius: 0.75rem;
+  }
+
   .aegis-arena .game-board .game-opponent-bar > .game-player-line {
     align-self: flex-start;
     max-width: 14rem;
-    margin: 0.25rem auto 0 0;
+    margin: 0 auto 0 0.625rem;
+  }
+
+  .aegis-arena .game-board .game-player-dock > .game-player-line {
+    position: absolute;
+    z-index: 2;
+    right: 2rem;
+    bottom: 1.125rem;
+    max-width: 14rem;
+  }
+
+  .aegis-arena .game-board .game-player-dock:has(> .game-arena-counters[data-side="you"]) > .game-player-line {
+    right: 15.5rem;
+  }
+
+  .aegis-arena .game-board .game-player-dock > .match-clock-panel {
+    position: absolute;
+    z-index: 4;
+    left: 2rem;
+    bottom: 12rem;
+  }
+
+  @supports (anchor-name: --a) {
+    .aegis-arena .game-board .game-player-dock > .game-breeding-dock .game-utility-slot--you-eggs {
+      anchor-name: --your-eggs;
+    }
+
+    .aegis-arena .game-board .game-player-dock:has(> .game-breeding-dock) > .match-clock-panel {
+      position: fixed;
+      position-anchor: --your-eggs;
+      bottom: calc(anchor(top) + 0.5rem);
+      left: anchor(left);
+    }
+  }
+
+  /* Boards under 1240px keep the hand wide: the viewer's plate shrinks to an avatar
+     tile like the counters, and the acting label to a dot on its corner. */
+  @media (max-width: 1239px) {
+    .aegis-arena .game-board .game-player-dock > .game-player-line {
+      justify-content: center;
+      width: 2.75rem;
+      padding: 0;
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .game-player-line__avatar {
+      zoom: 1.5;
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .game-player-line__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .game-player-line__acting {
+      position: absolute;
+      top: -0.25rem;
+      right: -0.25rem;
+      padding: 0.25rem;
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line .game-player-line__acting-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .aegis-arena
+      .game-board
+      .game-player-dock:has(> .game-arena-counters[data-side="you"]):has(> .game-player-line)
+      .game-hand-dock {
+      padding-right: 19rem !important;
+    }
+
+    .aegis-arena
+      .game-board
+      .game-player-dock:has(> .game-viewer-pile-dock > .game-arena-counters[data-side="you"]):has(> .game-player-line)
+      .game-hand-dock {
+      padding-right: 3.5rem !important;
+    }
+
+    @supports (anchor-name: --a) {
+      .aegis-arena
+        .game-board
+        .game-player-dock:has(> .game-viewer-pile-dock):has(> .game-breeding-dock)
+        > .match-clock-panel {
+        position: fixed;
+        position-anchor: --your-eggs;
+        right: auto;
+        bottom: calc(anchor(top) + 0.5rem);
+        left: anchor(left);
+      }
+    }
+  }
+
+  /* Short screens dock the viewer's piles beside the hand: the plate and the clocks
+     stack to the left of that column instead. */
+  .aegis-arena .game-board .game-player-dock:has(> .game-viewer-pile-dock) > .game-player-line {
+    right: 15.5rem;
+  }
+
+  .aegis-arena .game-board .game-player-dock:has(> .game-viewer-pile-dock) > .match-clock-panel {
+    position: absolute;
+    right: 15.5rem;
+    bottom: 4.375rem;
+    left: auto;
+  }
+
+  .aegis-arena
+    .game-board
+    .game-player-dock:has(> .game-viewer-pile-dock > .game-arena-counters[data-side="you"])
+    .game-hand-dock {
+    padding-right: 15rem !important;
+  }
+
+  .aegis-arena .game-board .game-opponent-bar > .game-player-line[data-acting] {
+    max-width: 20rem;
+  }
+}
+
+/* ---- Desktop arena: the memory row sits on the board's centre line ---- */
+@media (min-width: 1024px) and (min-height: 760px) {
+  /* The field ends above the 13rem dock and the band rides 2rem below its middle. */
+  .aegis-arena .game-board {
+    --arena-horizon: calc(50% - 4.5rem);
   }
 
   .aegis-arena
@@ -550,18 +680,6 @@ button.game-player-line__name {
       .game-utility-slot--you-trash
     ) {
     align-self: stretch;
-  }
-
-  .aegis-arena .game-board .game-player-dock > .game-player-line {
-    position: absolute;
-    z-index: 2;
-    right: 2rem;
-    bottom: 2.5rem;
-    max-width: 14rem;
-  }
-
-  .aegis-arena .game-board :is(.game-opponent-bar, .game-player-dock) > .game-player-line[data-acting] {
-    max-width: 20rem;
   }
 
   /* Each pile and slot stands in a framed zone of its side's color. */
@@ -1067,7 +1185,8 @@ button.game-player-line__name {
     background: color-mix(in srgb, var(--arena-side, var(--ds-accent)) 12%, transparent);
   }
 }
-@media (min-width: 1024px) and (min-height: 760px) {
+@media (min-width: 1024px) and (min-height: 760px),
+  (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .game-hand-tray {
     position: relative;
   }
@@ -1184,7 +1303,9 @@ button.game-player-line__name {
   accent-color: var(--ds-accent);
 }
 
-@media (max-width: 1023px) and (orientation: portrait), (orientation: landscape) and (max-height: 759px) {
+@media (max-width: 1023px) and (orientation: portrait),
+  (orientation: landscape) and (max-height: 599px),
+  (orientation: landscape) and (max-width: 1023px) and (max-height: 759px) {
   .aegis-arena .game-player-line[data-acting]::after {
     content: none;
     animation: none;

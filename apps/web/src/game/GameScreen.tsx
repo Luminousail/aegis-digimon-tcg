@@ -2012,6 +2012,7 @@ function GameScreenSession({
 
   /** What both battle rows put on a permanent; only the sweep's stagger differs. */
   const permanentChrome: Omit<PermanentChrome, "suspendDelayMs"> = {
+    turnCount: state.turnCount,
     showInspectionControls:
       dnaChoosing ||
       Boolean(combatWindows.allianceWindow) ||

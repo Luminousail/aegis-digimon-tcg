@@ -3,7 +3,7 @@ import { isAlysionCard } from "#shared/alysion/isAlysionCard";
 import { appOnlyReleaseDate, appOnlySets } from "#shared/cards/appOnlySets";
 import { getLimitedCardAvailability } from "#shared/cards/getLimitedCardAvailability";
 import { banlistAsOf, BANLIST_AS_OF_DATE, bannedPairViolations, type BanlistEntry } from "./banlist.js";
-import { allProductLabels, releaseDateForCard, releaseDateForSet } from "./cards/cardPool.js";
+import { allProductLabels, onlineDateForSet, releaseDateForCard, releaseDateForSet } from "./cards/cardPool.js";
 import { getCardDefinition } from "./cards/registry.js";
 
 export type HistoricalDeckSet = `${"BT" | "EX" | "ST" | "RB" | "AD"}${number}`;
@@ -14,7 +14,7 @@ export type DeckFormat = DeckRuleMode | DeckPool | `${DeckPool}:${"pauper" | "un
 
 export function historicalDeckFormats(asOf = BANLIST_AS_OF_DATE): HistoricalDeckSet[] {
   return allProductLabels().filter(
-    (id) => /^(BT|EX|ST|RB|AD)\d+$/.test(id) && releaseDateForSet(id)! <= asOf,
+    (id) => /^(BT|EX|ST|RB|AD)\d+$/.test(id) && onlineDateForSet(id)! <= asOf,
   ) as HistoricalDeckSet[];
 }
 

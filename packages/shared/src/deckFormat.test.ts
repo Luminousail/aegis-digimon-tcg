@@ -12,6 +12,11 @@ import {
 import { deckLegality } from "./decks/legality.js";
 
 describe("deck formats", () => {
+  it("offers a product from its online date before its store date", () => {
+    expect(historicalDeckFormats("2026-12-03")).not.toContain("BT27");
+    expect(historicalDeckFormats("2026-12-04")).toContain("BT27");
+  });
+
   it("offers released products including BT13, excluding unknown and unverified products", () => {
     expect(historicalDeckFormats("2023-07-21")).toContain("BT13");
     expect(historicalDeckFormats("2023-07-21")).not.toContain("BT14");
