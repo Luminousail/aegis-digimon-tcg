@@ -287,24 +287,35 @@
 .game-permanent[data-new-option] > .game-card-enter {
   border-radius: 8px;
   box-shadow:
-    0 0 0 2px #ffcf4a,
-    0 0 16px 3px rgb(255 207 74 / 0.75);
+    0 0 0 2px var(--arena-side, var(--ds-ink-accent)),
+    0 0 14px 2px color-mix(in srgb, var(--arena-side, var(--ds-ink-accent)) 55%, transparent);
 }
 .game-permanent__new-option {
   position: absolute;
-  top: -0.75rem;
+  top: -0.625rem;
   left: 50%;
   z-index: 6;
-  padding: 0.125rem 0.5rem;
-  border: 1px solid #8a5a00;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.4375rem 0.125rem 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--arena-side, var(--ds-ink-accent)) 70%, transparent);
   border-radius: 999px;
-  color: #3a2400;
-  background: linear-gradient(#ffe27a, #ffbf2e);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
-  font: 800 0.75rem / 1.2 var(--ds-font-body);
-  letter-spacing: 0.08em;
+  color: var(--ds-on-ink);
+  background: var(--arena-plate, var(--ds-ink));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  font: 700 0.625rem / 1.2 var(--ds-font-body);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   transform: translateX(-50%);
   pointer-events: none;
+}
+.game-permanent__new-option::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--arena-side, var(--ds-ink-accent));
+  box-shadow: 0 0 6px var(--arena-side, var(--ds-ink-accent));
 }
