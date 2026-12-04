@@ -4232,7 +4232,7 @@
     "[YourTurn]ThisDigimongets+1000DP.": "【自分のターン】このデジモンのDPを+1000する。"
   },
   "BT2-044": {
-    "[WhenDigivolving]Reveal3cardsfromthetopofyourdeck.Add1level5orlowerDigimoncardand1greenTamercardamongthemtoyourhand.Placetheremainingcardsatthebottomofyourdeckinanyorder.": "【進化時】自分のデッキの上から3枚オープンする。その中のLv.5のデジモンカードと緑のテイマーカード1枚ずつを手札に加える。残ったカードは好きな順番でデッキの下に戻す。"
+    "[WhenDigivolving]Reveal3cardsfromthetopofyourdeck.Add1level5Digimoncardand1greenTamercardamongthemtoyourhand.Placetheremainingcardsatthebottomofyourdeckinanyorder.": "【進化時】自分のデッキの上から3枚オープンする。その中のLv.5のデジモンカードと緑のテイマーカード1枚ずつを手札に加える。残ったカードは好きな順番でデッキの下に戻す。"
   },
   "BT2-045": {
     "<Digisorption-2>(WhenoneofyourDigimondigivolvesintothiscardfromyourhand,youmaysuspend1ofyourDigimontoreducethememorycostofthedigivolutionby2.)": "≪吸収進化-2≫（自分のデジモンが手札のこのカードに進化するとき、自分のデジモン1体をレストさせることで、支払う進化コストを-2する）"
