@@ -1,4 +1,16 @@
 {
+  "releases.1.87.2-beta.summary": {
+    "en": "Rules correction for BT16-049 and BT20-091.",
+    "pt-BR": "Correção de regra para BT16-049 e BT20-091.",
+    "es": "Corrección de regla para BT16-049 y BT20-091.",
+    "it": "Correzione di regola per BT16-049 e BT20-091."
+  },
+  "releases.1.87.2-beta.fix.onPlayConditions": {
+    "en": "BT16-049 and BT20-091 again check their \"if\" condition when the effect activates, as the official rules require. A played Digimon deleted at 0 DP before then no longer meets it.",
+    "pt-BR": "BT16-049 e BT20-091 voltam a verificar a condição \"se\" quando o efeito ativa, como as regras oficiais exigem. Um Digimon jogado e deletado com 0 DP antes disso não cumpre mais a condição.",
+    "es": "BT16-049 y BT20-091 vuelven a comprobar su condición \"si\" cuando el efecto se activa, como exigen las reglas oficiales. Un Digimon jugado y eliminado con 0 DP antes de eso ya no la cumple.",
+    "it": "BT16-049 e BT20-091 tornano a verificare la loro condizione \"se\" quando l’effetto si attiva, come richiedono le regole ufficiali. Un Digimon giocato ed eliminato a 0 DP prima di allora non la soddisfa più."
+  },
   "releases.1.87.1-beta.summary": {
     "en": "Hotfix for continuing games against a bot.",
     "pt-BR": "Correção para continuar partidas contra um bot.",
