@@ -580,6 +580,67 @@ button.game-player-line__name {
     }
   }
 
+  /* Boards under 1240px keep the hand wide: the viewer's plate shrinks to an avatar
+     tile like the counters, and the acting label to a dot on its corner. */
+  @media (max-width: 1239px) {
+    .aegis-arena .game-board .game-player-dock > .game-player-line {
+      justify-content: center;
+      width: 2.75rem;
+      padding: 0;
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .game-player-line__avatar {
+      zoom: 1.5;
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .game-player-line__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line > .game-player-line__acting {
+      position: absolute;
+      top: -0.25rem;
+      right: -0.25rem;
+      padding: 0.25rem;
+    }
+
+    .aegis-arena .game-board .game-player-dock > .game-player-line .game-player-line__acting-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .aegis-arena
+      .game-board
+      .game-player-dock:has(> .game-arena-counters[data-side="you"]):has(> .game-player-line)
+      .game-hand-dock {
+      padding-right: 19rem !important;
+    }
+
+    .aegis-arena
+      .game-board
+      .game-player-dock:has(> .game-viewer-pile-dock > .game-arena-counters[data-side="you"]):has(> .game-player-line)
+      .game-hand-dock {
+      padding-right: 3.5rem !important;
+    }
+
+    @supports (anchor-name: --a) {
+      .aegis-arena .game-board .game-player-dock:has(> .game-viewer-pile-dock):has(> .game-breeding-dock) > .match-clock-panel {
+        position: fixed;
+        position-anchor: --your-eggs;
+        right: auto;
+        bottom: calc(anchor(top) + 0.5rem);
+        left: anchor(left);
+      }
+    }
+  }
+
   /* Short screens dock the viewer's piles beside the hand: the plate and the clocks
      stack to the left of that column instead. */
   .aegis-arena .game-board .game-player-dock:has(> .game-viewer-pile-dock) > .game-player-line {
