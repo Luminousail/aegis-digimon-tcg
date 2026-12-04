@@ -520,7 +520,8 @@ button.game-player-line__name {
 }
 
 /* ---- Wide boards, including short laptop screens: name plates and the clock panel ---- */
-@media (min-width: 1024px) and (min-height: 760px), (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
+@media (min-width: 1024px) and (min-height: 760px),
+  (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   /* The opponent's name follows their counters; the viewer's sits over theirs. */
   .aegis-arena .game-board .game-player-line {
     display: flex;
@@ -631,7 +632,10 @@ button.game-player-line__name {
     }
 
     @supports (anchor-name: --a) {
-      .aegis-arena .game-board .game-player-dock:has(> .game-viewer-pile-dock):has(> .game-breeding-dock) > .match-clock-panel {
+      .aegis-arena
+        .game-board
+        .game-player-dock:has(> .game-viewer-pile-dock):has(> .game-breeding-dock)
+        > .match-clock-panel {
         position: fixed;
         position-anchor: --your-eggs;
         right: auto;
@@ -664,7 +668,6 @@ button.game-player-line__name {
   .aegis-arena .game-board .game-opponent-bar > .game-player-line[data-acting] {
     max-width: 20rem;
   }
-
 }
 
 /* ---- Desktop arena: the memory row sits on the board's centre line ---- */
