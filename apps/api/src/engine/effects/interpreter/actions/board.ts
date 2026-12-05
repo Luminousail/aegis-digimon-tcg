@@ -385,6 +385,7 @@ export async function runBoardAction(ctx: EffectContext, action: Action, scope: 
         let declared = false;
         for (const id of ids) {
           await ctx.fx.forceAttack(id, {
+            drainTimingWindow: ctx.drainCurrentTimingWindow,
             attackTargetScope: AttackTargetScope.ANY.value,
             afterAttackDeclaration: async () => {
               declared = true;

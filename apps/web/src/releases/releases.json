@@ -1,5 +1,22 @@
 [
   {
+    "version": "1.88.1-beta",
+    "releasedAt": "2026-12-04",
+    "summaryKey": "releases.1.88.1-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.1-beta.fix.clocks"
+      },
+      {
+        "textKey": "releases.1.88.1-beta.fix.touchDrag"
+      },
+      {
+        "textKey": "releases.1.88.1-beta.fix.attackTiming"
+      }
+    ]
+  },
+  {
     "version": "1.88.0-beta",
     "releasedAt": "2026-12-04",
     "summaryKey": "releases.1.88.0-beta.summary",
