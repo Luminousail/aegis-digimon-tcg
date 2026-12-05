@@ -1,4 +1,28 @@
 {
+  "releases.1.88.1-beta.summary": {
+    "en": "Match clock layout, touch dragging and attack timing fixes.",
+    "pt-BR": "Correções no layout dos relógios, no arraste por toque e na ordem dos efeitos de ataque.",
+    "es": "Correcciones en el diseño de los relojes, el arrastre táctil y el orden de los efectos de ataque.",
+    "it": "Correzioni al layout dei timer, al trascinamento touch e all'ordine degli effetti di attacco."
+  },
+  "releases.1.88.1-beta.fix.clocks": {
+    "en": "Match clocks stay clear of security and the hand in landscape layouts.",
+    "pt-BR": "Os relógios da partida ficam visíveis sem sobrepor a segurança ou a mão no modo paisagem.",
+    "es": "Los relojes de la partida quedan visibles sin tapar la seguridad ni la mano en horizontal.",
+    "it": "In orizzontale, i timer della partita restano visibili senza coprire la sicurezza o la mano."
+  },
+  "releases.1.88.1-beta.fix.touchDrag": {
+    "en": "On touchscreens, you can drag a card sideways into the raising area after starting the drag.",
+    "pt-BR": "Em telas sensíveis ao toque, você pode mover a carta de lado até a área de criação depois de iniciar o arraste.",
+    "es": "En pantallas táctiles, puedes mover la carta de lado hasta la zona de crianza una vez iniciado el arrastre.",
+    "it": "Sui touchscreen puoi spostare lateralmente la carta verso l'area di allevamento dopo aver iniziato a trascinarla."
+  },
+  "releases.1.88.1-beta.fix.attackTiming": {
+    "en": "When an effect makes a Digimon attack as a cost, pending effects resolve before combat continues. With P-251 OmniShoutmon, this lets BT25-039 Sirenmon return to security before the security check.",
+    "pt-BR": "Quando um efeito exige que um Digimon ataque como custo, os efeitos pendentes são resolvidos antes de o combate continuar. Com P-251 OmniShoutmon, isso permite que BT25-039 Sirenmon volte à segurança antes da checagem.",
+    "es": "Cuando un efecto exige que un Digimon ataque como coste, los efectos pendientes se resuelven antes de continuar el combate. Con P-251 OmniShoutmon, esto permite que BT25-039 Sirenmon regrese a seguridad antes de la comprobación.",
+    "it": "Quando un effetto richiede a un Digimon di attaccare come costo, gli effetti in sospeso si risolvono prima che il combattimento prosegua. Con P-251 OmniShoutmon, BT25-039 Sirenmon può così tornare nella sicurezza prima del controllo."
+  },
   "releases.1.88.0-beta.summary": {
     "en": "Match screen refresh with both clocks visible, plus rules fixes.",
     "pt-BR": "Tela de partida renovada com os dois relógios visíveis, além de correções de regras.",
