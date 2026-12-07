@@ -134,6 +134,7 @@ export function useMatchCues({
   state,
   snapshots,
   viewerSeat,
+  spectating = false,
   mulliganOpen,
   decisionPending = false,
   collapseNarration = false,
@@ -155,6 +156,7 @@ export function useMatchCues({
   state: GameState | undefined;
   snapshots?: readonly StateSnapshot[];
   viewerSeat: Seat;
+  spectating?: boolean;
   /** The opening hand and a mulligan redeal are dealt, not drawn. */
   mulliganOpen: boolean;
   /**
@@ -964,6 +966,7 @@ export function useMatchCues({
       effectSequence,
       batchOf,
       viewerSeat,
+      spectating,
       state,
       snapshots: snapshots ?? [],
       anchors,

@@ -51,6 +51,7 @@ export function collectBatchAnnouncements({
   fresh,
   discardedSourceResolution,
   viewerSeat,
+  spectating = false,
   state,
   stateVersion = state?.stateVersion ?? 0,
   deckDrawRevealGate,
@@ -75,6 +76,7 @@ export function collectBatchAnnouncements({
   fresh: readonly ServerEvent[];
   discardedSourceResolution?: (event: ServerEvent) => string | undefined;
   viewerSeat: Seat;
+  spectating?: boolean;
   state: GameState | undefined;
   stateVersion?: number;
   handReturnEntryGates?: ReadonlyMap<string, PresentationGate>;
@@ -224,7 +226,15 @@ export function collectBatchAnnouncements({
     }
     sidePanelSequenceRef.current += 1;
     const id = `side-panel-${sidePanelSequenceRef.current}`;
-    const announced = sidePanelFromEvent(event, viewerSeat, sidePanelLookupRef.current, id, now, showcasePlays);
+    const announced = sidePanelFromEvent(
+      event,
+      viewerSeat,
+      sidePanelLookupRef.current,
+      id,
+      now,
+      showcasePlays,
+      spectating,
+    );
     const panel =
       announced?.titleKey === "panel.playedCard" && announced.cards[0]?.cardId === dockedCardId ? null : announced;
     if (panel) {

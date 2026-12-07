@@ -162,6 +162,7 @@ export function presentServerBatch({
   effectSequence,
   batchOf,
   viewerSeat,
+  spectating = false,
   state,
   snapshots,
   anchors,
@@ -278,6 +279,7 @@ export function presentServerBatch({
   /** The server batch a queued step belongs to, however it was enqueued. */
   batchOf: (step: AnimationStep) => string | undefined;
   viewerSeat: Seat;
+  spectating?: boolean;
   state: GameState | undefined;
   /** The boards the presentation has passed through, newest last. */
   snapshots: readonly StateSnapshot[];
@@ -799,6 +801,7 @@ export function presentServerBatch({
       discardedSourceResolution,
       handReturnEntryGates: handReturns.beforeEntry,
       viewerSeat,
+      spectating,
       state: snapshots.find((snapshot) => snapshot.stateVersion === stateVersion)?.state ?? state,
       stateVersion,
       deckDrawRevealGate: ({ seat, cardId, artId, eventIndex }) => {

@@ -6029,6 +6029,38 @@ describe("Taiki hand-play reveal on a single narration slot", () => {
     );
     expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.cardsAddedToHand")).toBe(true);
   });
+
+  it("shows a spectator the reveals of the seat it watches from in a side panel", async () => {
+    const feed = batchFeed();
+    const state = {
+      players: [
+        { battleArea: [], trash: [], hand: [] },
+        { battleArea: [], trash: [], hand: [] },
+      ],
+    };
+    const { result, rerender } = renderHook(
+      (batches: readonly ServerBatch[]) =>
+        useMatchCues({
+          narrationLimit: 1,
+          batches,
+          state: state as unknown as GameState,
+          viewerSeat: VIEWER,
+          spectating: true,
+          mulliganOpen: false,
+          anchors,
+          onActionRejected: vi.fn<(reason: string) => void>(),
+        }),
+      { initialProps: [] as readonly ServerBatch[] },
+    );
+    await advance(0);
+    rerender(feed([{ kind: "cardRevealed", seat: VIEWER, cardId: "BT19-014", artId: "BT19-014" }]));
+    await advance(TIMINGS.narrationCardsLag + 1000);
+    expect(
+      result.current.sidePanels.some(
+        (panel) => panel.titleKey === "panel.revealedCards" && panel.cards[0]?.cardId === "BT19-014",
+      ),
+    ).toBe(true);
+  });
 });
 
 it("presents Imperial's late security consequence before the next turn phases", async () => {
