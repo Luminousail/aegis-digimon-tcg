@@ -1,4 +1,58 @@
 {
+  "releases.1.88.2-beta.summary": {
+    "en": "Reveal panel, undo, bot and rules fixes.",
+    "pt-BR": "Correções nos painéis de revelação, no desfazer, no bot e nas regras.",
+    "es": "Correcciones en los paneles de revelación, en deshacer, en el bot y en las reglas.",
+    "it": "Correzioni ai pannelli delle rivelazioni, all'annullamento, al bot e alle regole."
+  },
+  "releases.1.88.2-beta.fix.revealPanels": {
+    "en": "You can open the cards your opponent reveals or takes from their side panel again. Spectators now see the reveal panels of both players.",
+    "pt-BR": "Você pode abrir de novo, pelo painel lateral, as cartas que o oponente revela ou pega. Espectadores agora veem os painéis de revelação dos dois jogadores.",
+    "es": "Puedes volver a abrir desde el panel lateral las cartas que el rival revela o toma. Los espectadores ahora ven los paneles de revelación de ambos jugadores.",
+    "it": "Puoi di nuovo aprire dal pannello laterale le carte che l'avversario rivela o prende. Gli spettatori ora vedono i pannelli delle rivelazioni di entrambi i giocatori."
+  },
+  "releases.1.88.2-beta.fix.undo": {
+    "en": "Undo works again after a card whose cost reduction was blocked leaves the hand.",
+    "pt-BR": "Desfazer volta a funcionar depois que uma carta com redução de custo bloqueada sai da mão.",
+    "es": "Deshacer vuelve a funcionar después de que una carta con la reducción de coste bloqueada sale de la mano.",
+    "it": "L'annullamento funziona di nuovo dopo che una carta con la riduzione di costo bloccata lascia la mano."
+  },
+  "releases.1.88.2-beta.fix.redirect": {
+    "en": "After you answer Yes to an optional attack redirect, you can still pass on choosing the new target.",
+    "pt-BR": "Depois de responder Sim a um redirecionamento de ataque opcional, você ainda pode passar a escolha do novo alvo.",
+    "es": "Después de responder Sí a una redirección de ataque opcional, aún puedes pasar la elección del nuevo objetivo.",
+    "it": "Dopo aver risposto Sì a un reindirizzamento d'attacco facoltativo, puoi ancora rinunciare a scegliere il nuovo bersaglio."
+  },
+  "releases.1.88.2-beta.fix.digiEggHost": {
+    "en": "RB1-032 Hiro Amanokawa can place a Gammamon under a Digi-Egg in the battle area.",
+    "pt-BR": "RB1-032 Hiro Amanokawa pode colocar um Gammamon sob um Digi-Egg na área de batalha.",
+    "es": "RB1-032 Hiro Amanokawa puede colocar un Gammamon debajo de un Digi-Egg en la zona de batalla.",
+    "it": "RB1-032 Hiro Amanokawa può mettere un Gammamon sotto un Digi-Egg nell'area di battaglia."
+  },
+  "releases.1.88.2-beta.fix.breedingLink": {
+    "en": "You can select a Digimon in the breeding area as a Link target again.",
+    "pt-BR": "Você pode selecionar de novo um Digimon na área de criação como alvo de Link.",
+    "es": "Puedes volver a seleccionar un Digimon de la zona de crianza como objetivo de Link.",
+    "it": "Puoi di nuovo selezionare un Digimon nell'area di allevamento come bersaglio di Link."
+  },
+  "releases.1.88.2-beta.fix.keywords": {
+    "en": "The Iceclad and Blast DNA Digivolve keywords use their official spelling.",
+    "pt-BR": "As palavras-chave Iceclad e Blast DNA Digivolve usam a grafia oficial.",
+    "es": "Las palabras clave Iceclad y Blast DNA Digivolve usan su ortografía oficial.",
+    "it": "Le parole chiave Iceclad e Blast DNA Digivolve usano la grafia ufficiale."
+  },
+  "releases.1.88.2-beta.fix.botOpening": {
+    "en": "In the opening, the bot prefers cheaper breeding plays over expensive Digimon.",
+    "pt-BR": "No início da partida, o bot prefere jogadas mais baratas na área de criação a Digimon caros.",
+    "es": "Al inicio de la partida, el bot prefiere jugadas más baratas en la zona de crianza antes que Digimon caros.",
+    "it": "All'inizio della partita, il bot preferisce giocate più economiche nell'area di allevamento ai Digimon costosi."
+  },
+  "releases.1.88.2-beta.fix.forumReplays": {
+    "en": "Bug reports in the forum show the attached match replay, with player names replaced by seat labels.",
+    "pt-BR": "Os relatos de bug no fórum mostram o replay da partida anexada, com os nomes dos jogadores trocados por rótulos de assento.",
+    "es": "Los reportes de errores en el foro muestran la repetición de la partida adjunta, con los nombres de los jugadores sustituidos por etiquetas de asiento.",
+    "it": "Le segnalazioni di bug nel forum mostrano il replay della partita allegata, con i nomi dei giocatori sostituiti da etichette di posto."
+  },
   "releases.1.88.1-beta.summary": {
     "en": "Match clock layout, touch dragging and attack timing fixes.",
     "pt-BR": "Correções no layout dos relógios, no arraste por toque e na ordem dos efeitos de ataque.",
