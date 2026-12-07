@@ -116,6 +116,7 @@ function shouldProjectSummoningSickness(permanent: Permanent, continuous: Contin
 function carriesHandAffordance(instance: CardInstance): boolean {
   return (
     instance.playableFromHand ||
+    instance.playCostReductionBlocked ||
     instance.projectedPlayCost !== NO_PROJECTED_COST ||
     instance.digivolveTargetPermanentIds.length > 0 ||
     instance.appFusionRoutes.length > 0 ||
@@ -783,6 +784,12 @@ export class BoardProjection {
       if (!carriesHandAffordance(instance)) return;
       if (activeHand?.has(instance)) return;
       instance.playableFromHand = false;
+      if (
+        instance.playCostReductionBlocked &&
+        !this.deps.state.players.some((player) => player.hand.includes(instance))
+      ) {
+        instance.playCostReductionBlocked = false;
+      }
       instance.projectedPlayCost = NO_PROJECTED_COST;
       replaceIfChanged(instance.digivolveTargetPermanentIds, NO_DIGIVOLVE_TARGETS);
       replaceAppFusionRoutesIfChanged(instance.appFusionRoutes, []);

@@ -91,16 +91,12 @@ function markTaken(
  * it as an outcome row; one that matches no reveal shows the taken cards alone. The outcome
  * row stays remembered until the rest of it goes back to the deck, usually after the
  * opponent orders it in a later batch.
- *
- * `coveredEventIndices` collects every event an outcome row stands in for, including that later
- * return, so the caller can leave those events out of the narration panels.
  */
 export function revealShowcasesFromEvents(
   fresh: readonly ServerEvent[],
   viewerSeat: Seat,
   nextKey: () => number,
   recentReveals: Map<Seat, RevealShowcase> = new Map(),
-  coveredEventIndices: Set<number> = new Set(),
 ): RevealShowcase[] {
   const showcases: RevealShowcase[] = [];
   for (const [eventIndex, event] of fresh.entries()) {
@@ -108,14 +104,12 @@ export function revealShowcasesFromEvents(
     if (previous?.outcome && returnedRest(event, previous)) {
       showcases[showcases.length - 1] = { ...previous, eventIndices: [...previous.eventIndices, eventIndex] };
       recentReveals.delete(previous.seat);
-      coveredEventIndices.add(eventIndex);
       continue;
     }
     const earlierOutcome =
       event.kind === "cardsMoved" && event.seat !== undefined ? recentReveals.get(event.seat) : undefined;
     if (earlierOutcome?.outcome && returnedRest(event, earlierOutcome)) {
       recentReveals.delete(earlierOutcome.seat);
-      coveredEventIndices.add(eventIndex);
       continue;
     }
     const taken = takenCards(event, viewerSeat);
@@ -129,7 +123,6 @@ export function revealShowcasesFromEvents(
           eventIndices: [...last.eventIndices, eventIndex],
         };
         if (recentReveals.get(taken.seat)?.key === last.key) recentReveals.set(taken.seat, showcases.at(-1)!);
-        coveredEventIndices.add(eventIndex);
         continue;
       }
       const reveal = recentReveals.get(taken.seat);
@@ -144,7 +137,6 @@ export function revealShowcasesFromEvents(
       };
       if (outcomeRow) recentReveals.set(taken.seat, outcome);
       showcases.push(outcome);
-      coveredEventIndices.add(eventIndex);
       continue;
     }
     if (event.kind !== "cardRevealed" || event.seat === viewerSeat) continue;

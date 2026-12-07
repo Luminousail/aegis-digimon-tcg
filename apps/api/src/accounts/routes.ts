@@ -202,7 +202,11 @@ export function installAccountRoutes(
     board: ForumBoard.BUGS.value,
     store: new ForumStore(store, ForumBoard.BUGS.value),
     session: sessionFromRequest,
-    replays: { load: (id) => feedback.replay(id), render: createForumReplayCache(renderForumReplay) },
+    replays: {
+      load: (id) => feedback.replay(id),
+      render: createForumReplayCache(renderForumReplay),
+      file: (id) => feedback.replayFile(id),
+    },
   });
   installForumRoutes({
     app,

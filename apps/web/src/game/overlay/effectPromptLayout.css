@@ -1245,7 +1245,10 @@ body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-
 }
 
 @media (width >= 1024px) and (height >= 600px) {
-  body:has([data-drop="breeding-you"] :is([data-selected="true"], .game-permanent--candidate))
+  body:has(
+      [data-drop="breeding-you"][data-candidate="true"],
+      [data-drop="breeding-you"] :is([data-selected="true"], .game-permanent--candidate)
+    )
     :is(
       .game-modal__panel.effect-prompt-family[data-prompt-surface="left"],
       .board-prompt[data-prompt-surface="left"][data-variant]
@@ -1253,5 +1256,16 @@ body:has([data-prompt-surface="center"]:not([hidden] *), .mulligan-sheet) .game-
     --viewer-slot-clearance: max(13rem, 19dvh);
     bottom: calc(var(--viewer-slot-clearance) + env(safe-area-inset-bottom, 0px)) !important;
     max-height: calc(100dvh - var(--viewer-slot-clearance) - var(--ds-space-4)) !important;
+  }
+}
+
+@media (width < 1024px) and (orientation: portrait) {
+  body:has([data-drop="breeding-you"][data-candidate="true"])
+    .board-prompt[data-prompt-surface="left"][data-variant="field-selection"] {
+    top: env(safe-area-inset-top, 0px) !important;
+    bottom: auto !important;
+    max-height: 45dvh !important;
+    border: 1px solid var(--ds-line) !important;
+    border-radius: 0 0 var(--ds-radius-lg) var(--ds-radius-lg) !important;
   }
 }

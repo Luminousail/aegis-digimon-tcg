@@ -311,6 +311,7 @@ const PICK_DECLINABLE_AFTER_YES: ReadonlySet<Action["kind"]> = new Set([
   "Digivolve",
   "Link",
   "SelectBind",
+  "RedirectAttack",
 ]);
 
 /**
@@ -1566,7 +1567,10 @@ async function runActionInner(ctx: EffectContext, action: Action): Promise<boole
   }
 
   ctx.pickingAcceptedOptional =
-    acceptedBeforeItsPick && PICK_DECLINABLE_AFTER_YES.has(action.kind) && targetsOneCard(action);
+    acceptedBeforeItsPick &&
+    PICK_DECLINABLE_AFTER_YES.has(action.kind) &&
+    targetsOneCard(action) &&
+    !(action.kind === "RedirectAttack" && action.includePlayer === true);
 
   if (targetAsksThisAction) {
     // An empty pool raises no question. It must preserve the optional use just
