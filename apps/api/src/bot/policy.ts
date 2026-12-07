@@ -1,3 +1,4 @@
+import { filterOpeningHardPlays } from "#api/bot/filterOpeningHardPlays";
 import { chooseCounterAction } from "#api/bot/decisions/chooseCounterAction";
 import type { DecisionAnswerObservation } from "#api/bot/decisions/DecisionAnswerObservation";
 import { explainDecisionAnswer } from "#api/bot/decisions/explainDecisionAnswer";
@@ -98,7 +99,11 @@ export function createEvaluationPolicy(options: EvaluationPolicyOptions = {}): B
       scored.push({ candidate, score, lethal: candidate.kind === "attackPlayer" && score >= profile.weights.lethal });
     }
     const best = selectScoredCandidate({
-      candidates: scored,
+      candidates: filterOpeningHardPlays({
+        view,
+        candidates: scored,
+        actionThreshold: profile.weights.actionThreshold,
+      }),
       temperature: options.temperature ?? 0,
       topK: options.topK ?? 1,
       random: () => random.next(),

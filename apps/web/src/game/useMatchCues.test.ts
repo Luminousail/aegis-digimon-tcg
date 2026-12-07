@@ -5967,6 +5967,100 @@ describe("Taiki hand-play reveal on a single narration slot", () => {
     await advance(1000);
     expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.revealedCards")).toBe(true);
   });
+
+  it("keeps the cards the opponent took readable in a side panel", async () => {
+    const feed = batchFeed();
+    const state = {
+      players: [
+        { battleArea: [], trash: [], hand: [] },
+        {
+          battleArea: [{ permanentId: "perm-4", topCard: { instanceId: "s1-40", cardId: "BT10-087" } }],
+          trash: [],
+          hand: [],
+        },
+      ],
+    } as unknown as GameState;
+    const { result, rerender } = renderHook(
+      (batches: readonly ServerBatch[]) =>
+        useMatchCues({
+          narrationLimit: 1,
+          batches,
+          state,
+          viewerSeat: VIEWER,
+          mulliganOpen: false,
+          anchors,
+          onActionRejected: vi.fn<(reason: string) => void>(),
+        }),
+      { initialProps: [] as readonly ServerBatch[] },
+    );
+    await advance(0);
+    const play: ServerEvent = {
+      kind: "cardPlayed",
+      seat: 1,
+      cardId: "BT10-087",
+      artId: "BT10-087",
+      permanentId: "perm-4",
+    };
+    const effect: ServerEvent = {
+      kind: "effectTriggered",
+      seat: 1,
+      sourceCardId: "BT10-087",
+      sourceInstanceId: "s1-40",
+      sourcePermanentId: "perm-4",
+      effectKey: "BT10-087/ir-6-0",
+      description: "[OnPlay] Reveal top 4 and add",
+      timing: "OnPlay",
+    };
+    const cardIds = ["BT19-014", "BT8-095", "AD1-006", "BT19-051"];
+    const reveals: ServerEvent[] = cardIds.map((cardId) => ({ kind: "cardRevealed", seat: 1, cardId, artId: cardId }));
+    const take: ServerEvent = {
+      kind: "cardsMoved",
+      instanceIds: ["taken"],
+      from: "deck",
+      to: "hand",
+      handAddition: "transfer",
+      seat: 1,
+      cardIds: ["BT19-014"],
+      artIds: ["BT19-014"],
+    };
+    rerender(feed([play, effect, ...reveals, take]));
+    await advance(
+      2 * SHOWCASE_TOTAL_MS + TIMINGS.cardBurst + TIMINGS.effectSourceHold + TIMINGS.narrationCardsLag + 1000,
+    );
+    expect(result.current.sidePanels.some((panel) => panel.titleKey === "panel.cardsAddedToHand")).toBe(true);
+  });
+
+  it("shows a spectator the reveals of the seat it watches from in a side panel", async () => {
+    const feed = batchFeed();
+    const state = {
+      players: [
+        { battleArea: [], trash: [], hand: [] },
+        { battleArea: [], trash: [], hand: [] },
+      ],
+    };
+    const { result, rerender } = renderHook(
+      (batches: readonly ServerBatch[]) =>
+        useMatchCues({
+          narrationLimit: 1,
+          batches,
+          state: state as unknown as GameState,
+          viewerSeat: VIEWER,
+          spectating: true,
+          mulliganOpen: false,
+          anchors,
+          onActionRejected: vi.fn<(reason: string) => void>(),
+        }),
+      { initialProps: [] as readonly ServerBatch[] },
+    );
+    await advance(0);
+    rerender(feed([{ kind: "cardRevealed", seat: VIEWER, cardId: "BT19-014", artId: "BT19-014" }]));
+    await advance(TIMINGS.narrationCardsLag + 1000);
+    expect(
+      result.current.sidePanels.some(
+        (panel) => panel.titleKey === "panel.revealedCards" && panel.cards[0]?.cardId === "BT19-014",
+      ),
+    ).toBe(true);
+  });
 });
 
 it("presents Imperial's late security consequence before the next turn phases", async () => {

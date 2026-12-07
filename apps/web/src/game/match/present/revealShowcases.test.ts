@@ -122,7 +122,7 @@ describe("revealShowcasesFromEvents", () => {
     expect(recentReveals.get(OPPONENT)?.outcome).toBe(true);
   });
 
-  it("covers the rest going to the deck bottom in a later batch with no new row", () => {
+  it("forgets the outcome row when the rest goes to the deck bottom in a later batch", () => {
     const recentReveals = new Map();
     const nextKey = keys();
     const take: ServerEvent = {
@@ -134,9 +134,7 @@ describe("revealShowcasesFromEvents", () => {
       seat: OPPONENT,
       cardIds: ["BT17-077"],
     };
-    const firstCovered = new Set<number>();
-    revealShowcasesFromEvents([...opponentReveal, take], VIEWER, nextKey, recentReveals, firstCovered);
-    const laterCovered = new Set<number>();
+    revealShowcasesFromEvents([...opponentReveal, take], VIEWER, nextKey, recentReveals);
     const later = revealShowcasesFromEvents(
       [
         { kind: "phaseChanged", phase: "main", turnSeat: OPPONENT } as ServerEvent,
@@ -152,12 +150,9 @@ describe("revealShowcasesFromEvents", () => {
       VIEWER,
       nextKey,
       recentReveals,
-      laterCovered,
     );
 
-    expect([...firstCovered]).toEqual([2]);
     expect(later).toEqual([]);
-    expect([...laterCovered]).toEqual([1]);
     expect(recentReveals.size).toBe(0);
   });
 

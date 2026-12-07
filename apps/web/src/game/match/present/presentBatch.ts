@@ -162,6 +162,7 @@ export function presentServerBatch({
   effectSequence,
   batchOf,
   viewerSeat,
+  spectating = false,
   state,
   snapshots,
   anchors,
@@ -278,6 +279,7 @@ export function presentServerBatch({
   /** The server batch a queued step belongs to, however it was enqueued. */
   batchOf: (step: AnimationStep) => string | undefined;
   viewerSeat: Seat;
+  spectating?: boolean;
   state: GameState | undefined;
   /** The boards the presentation has passed through, newest last. */
   snapshots: readonly StateSnapshot[];
@@ -770,7 +772,6 @@ export function presentServerBatch({
     const showcasePlays = queue.getMode() === "live";
     // A security check owns the centre of the screen and reads its card's reveals beside it,
     // so a reveal it causes stays in the narration panel instead of competing for the stage.
-    const showcasedEventIndices = new Set<number>();
     const revealShowcases =
       showcasePlays && !securityPresentation && revealOnStageRef.current === null
         ? revealShowcasesFromEvents(
@@ -778,7 +779,6 @@ export function presentServerBatch({
             viewerSeat,
             () => (revealShowcaseKeyRef.current += 1),
             recentRevealsRef.current,
-            showcasedEventIndices,
           )
         : [];
     const arrivalPresentations = new Map<ServerEvent, ArrivalPresentation>();
@@ -801,6 +801,7 @@ export function presentServerBatch({
       discardedSourceResolution,
       handReturnEntryGates: handReturns.beforeEntry,
       viewerSeat,
+      spectating,
       state: snapshots.find((snapshot) => snapshot.stateVersion === stateVersion)?.state ?? state,
       stateVersion,
       deckDrawRevealGate: ({ seat, cardId, artId, eventIndex }) => {
@@ -839,11 +840,6 @@ export function presentServerBatch({
     // source still focuses, so the viewer can see which copies paid their activation cost.
     const groupedAt = new Set(sequenced?.grouped.map(({ eventIndex }) => eventIndex));
     const { announcement, opened, panelAt } = collected;
-    for (let index = opened.length - 1; index >= 0; index -= 1) {
-      if (!showcasedEventIndices.has(panelAt[index]!)) continue;
-      opened.splice(index, 1);
-      panelAt.splice(index, 1);
-    }
     const kept = collected.raised.flatMap((notice, index) =>
       groupedAt.has(collected.noticeAt[index]!) ? [] : [{ notice, at: collected.noticeAt[index]! }],
     );

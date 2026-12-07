@@ -660,6 +660,7 @@ function GameScreenSession({
     phaseEvents: events,
     state,
     viewerSeat,
+    spectating,
     mulliganOpen: decision?.kind === "mulligan",
     // The portrait phone folds both narration corners into one centred slot.
     collapseNarration: collapseNotices,
