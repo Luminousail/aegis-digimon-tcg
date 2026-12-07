@@ -1,5 +1,37 @@
 [
   {
+    "version": "1.88.2-beta",
+    "releasedAt": "2026-12-07",
+    "summaryKey": "releases.1.88.2-beta.summary",
+    "features": [],
+    "fixes": [
+      {
+        "textKey": "releases.1.88.2-beta.fix.revealPanels"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.undo"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.redirect"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.digiEggHost"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.breedingLink"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.keywords"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.botOpening"
+      },
+      {
+        "textKey": "releases.1.88.2-beta.fix.forumReplays"
+      }
+    ]
+  },
+  {
     "version": "1.88.1-beta",
     "releasedAt": "2026-12-04",
     "summaryKey": "releases.1.88.1-beta.summary",
